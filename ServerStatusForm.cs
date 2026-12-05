@@ -47,7 +47,7 @@ internal sealed class ServerStatusForm : Form
 
     private ServerStatusForm()
     {
-        Text = "大橋國中Scratch英雄傳";
+        Text = "Scratch英雄傳";
         Font = new Font("Microsoft JhengHei UI", 10f);
         BackColor = Color.FromArgb(244, 246, 251);
         FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -66,7 +66,7 @@ internal sealed class ServerStatusForm : Form
         };
         _title = new Label
         {
-            Text = "大橋國中Scratch英雄傳",
+            Text = "Scratch英雄傳",
             ForeColor = Color.White,
             Font = new Font(Font.FontFamily, 16f, FontStyle.Bold),
             AutoSize = false,
@@ -185,8 +185,8 @@ internal sealed class ServerStatusForm : Form
         var thread = new Thread(() =>
         {
             MessageBox.Show(
-                "伺服器視窗已經在執行。請從工作列切換到「大橋國中Scratch英雄傳」。",
-                "大橋國中Scratch英雄傳",
+                "伺服器視窗已經在執行。請從工作列切換到「Scratch英雄傳」。",
+                "Scratch英雄傳",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
         });
@@ -214,7 +214,7 @@ internal sealed class ServerStatusForm : Form
     {
         Post(() =>
         {
-            var name = string.IsNullOrWhiteSpace(siteName) ? "大橋國中Scratch英雄傳" : siteName.Trim();
+            var name = string.IsNullOrWhiteSpace(siteName) ? "Scratch英雄傳" : siteName.Trim();
             Text = name;
             _title.Text = name;
             _status.Text = "伺服器執行中";

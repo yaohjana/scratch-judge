@@ -7,7 +7,7 @@ namespace ScratchJudge.Services;
 
 public class DatabaseService
 {
-    public const string DefaultSiteName = "大橋國中Scratch英雄傳";
+    public const string DefaultSiteName = "Scratch英雄傳";
     public const int DefaultServerPort = 8080;
 
     private readonly string _connectionString;
@@ -114,7 +114,7 @@ public class DatabaseService
                 Value TEXT NOT NULL
             );
 
-            INSERT OR IGNORE INTO SystemSettings (Key, Value) VALUES ('SiteName', '大橋國中Scratch英雄傳');
+            INSERT OR IGNORE INTO SystemSettings (Key, Value) VALUES ('SiteName', 'Scratch英雄傳');
             INSERT OR IGNORE INTO SystemSettings (Key, Value) VALUES ('Port', '8080');
 
             CREATE INDEX IF NOT EXISTS IX_Submissions_User ON Submissions(UserId);

@@ -251,7 +251,7 @@ public record StudioSubmitRequest(
 
 public class SystemSettingsDto
 {
-    public string SiteName { get; set; } = "大橋國中Scratch英雄傳";
+    public string SiteName { get; set; } = "Scratch英雄傳";
     public int Port { get; set; } = 8080;
     public int ActivePort { get; set; } = 8080;
     public List<string> LanUrls { get; set; } = new();

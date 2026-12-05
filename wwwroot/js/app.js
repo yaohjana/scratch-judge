@@ -25,7 +25,7 @@ const state = {
   needsSetup: false,
   localSetup: false,
   settings: {
-    siteName: '大橋國中Scratch英雄傳',
+    siteName: 'Scratch英雄傳',
     port: 8080,
     activePort: 8080,
     lanUrls: []
@@ -391,7 +391,7 @@ async function loadSystemSettings() {
 }
 
 function applySiteBranding() {
-  const siteName = state.settings?.siteName || '大橋國中Scratch英雄傳';
+  const siteName = state.settings?.siteName || 'Scratch英雄傳';
   const navTitle = document.getElementById('nav-brand-title');
   if (navTitle) navTitle.textContent = siteName;
   const loginTitle = document.getElementById('login-modal-title');
@@ -2259,7 +2259,7 @@ function renderAdminSettingsCard() {
   const statusEl = document.getElementById('admin-port-status');
   const urlsEl = document.getElementById('admin-lan-urls');
 
-  if (nameInput) nameInput.value = s.siteName || '大橋國中Scratch英雄傳';
+  if (nameInput) nameInput.value = s.siteName || 'Scratch英雄傳';
   if (portInput) portInput.value = s.port || 8080;
 
   const activePort = s.activePort || s.port || 8080;
