@@ -18,6 +18,8 @@ copy /Y "packaging\start-server.bat" "%OUT%\start-server.bat" >nul
 if errorlevel 1 goto :fail
 copy /Y "packaging\reset-accounts.bat" "%OUT%\reset-accounts.bat" >nul
 if errorlevel 1 goto :fail
+copy /Y "packaging\if-windows-blocks.txt" "%OUT%\if-windows-blocks.txt" >nul
+if errorlevel 1 goto :fail
 
 powershell -NoProfile -ExecutionPolicy Bypass -File "packaging\copy-launchers.ps1" -OutDir "%OUT%"
 if errorlevel 1 goto :fail

@@ -27,6 +27,8 @@ https://github.com/yaohjana/scratch-judge/releases/latest/download/ScratchJudge-
 
 縮小視窗不會停止伺服器。要停止時，關掉視窗並確認。
 
+若 Windows 11 顯示「智慧型應用程式控制已封鎖這個應用程式」，是因為這個免安裝版沒有程式碼簽章。請在執行伺服器的那台電腦開啟「設定」→「隱私權與安全性」→「Windows 安全性」→「應用程式與瀏覽器控制」→「智慧型應用程式控制設定」，選「關閉」，再啟動一次。學生的電腦只開瀏覽器，不需要執行這個程式。壓縮檔裡的「若Windows封鎖執行.txt」有相同說明。
+
 這個壓縮檔不含帳號資料庫與登入金鑰。第一次啟動會在同一個資料夾產生 `scratch_judge.db` 與 `auth.secret`。
 
 ## 在教室使用
