@@ -1,0 +1,88 @@
+{
+  "code": "E04",
+  "title": "【冒險者】魔法鸚鵡回音谷",
+  "difficulty": "Basic",
+  "category": "基本輸入與輸出",
+  "xpReward": 90,
+  "orderIndex": 24,
+  "isActive": true,
+  "story": "山谷裡住著一隻魔法鸚鵡，你對牠說什麼話，牠就會原封不動地學你說一次！",
+  "description": "使用「詢問並等待」取得使用者輸入，接著讓角色說出「詢問的答案」。",
+  "inputSpec": "輸入 1 段文字。",
+  "outputSpec": "完全原封不動說出剛剛輸入的文字。",
+  "hints": [
+    {
+      "category": "sensing",
+      "label": "詢問 (...) 並等待",
+      "opcode": "sensing_askandwait"
+    },
+    {
+      "category": "sensing",
+      "label": "詢問的答案",
+      "opcode": "sensing_answer"
+    },
+    {
+      "category": "looks",
+      "label": "說出 (詢問的答案)",
+      "opcode": "looks_say"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "請說話："
+    },
+    {
+      "type": "say_answer"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "sensing_answer"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 3,
+    "testCases": [
+      {
+        "name": "測資 #1：詢問與回答積木檢查",
+        "weight": 30,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：輸入 Scratch",
+        "weight": 35,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "Scratch"
+        ],
+        "expectedOutputs": [
+          "Scratch"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：輸入中文",
+        "weight": 35,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "早安你好"
+        ],
+        "expectedOutputs": [
+          "早安你好"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

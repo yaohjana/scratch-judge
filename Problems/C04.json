@@ -1,0 +1,53 @@
+{
+  "code": "C04",
+  "title": "【傳令密室】一人傳令兩人回應",
+  "difficulty": "Citadel",
+  "category": "一對多廣播",
+  "xpReward": 140,
+  "orderIndex": 204,
+  "isActive": false,
+  "story": "傳令官只喊一次。走廊兩邊各有一位夥伴，同時聽見同一個訊息，各自說出自己的句子。",
+  "description": "做三個角色。傳令官按下綠旗後廣播「到齊」。一個角色收到後說出「開門」，另一個角色收到同一個訊息後說出「歡迎光臨」。",
+  "inputSpec": "不需要輸入。",
+  "outputSpec": "兩個角色分別說出「開門」和「歡迎光臨」。",
+  "hints": [
+    {
+      "category": "events",
+      "label": "廣播（到齊）",
+      "opcode": "event_broadcast"
+    },
+    {
+      "category": "events",
+      "label": "兩個角色都有當我收到（到齊）",
+      "opcode": "event_whenbroadcastreceived"
+    }
+  ],
+  "recommendedSteps": [],
+  "judge": {
+    "requiredHatOpcodes": ["event_whenflagclicked", "event_whenbroadcastreceived"],
+    "requiredOpcodes": ["event_broadcast", "event_whenbroadcastreceived", "looks_say"],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 5,
+    "testCases": [
+      {
+        "name": "測資 #1：同一個訊息通知大家",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "只要廣播一次「到齊」，兩個角色都要能收到。"
+      },
+      {
+        "name": "測資 #2：開門而且歡迎光臨",
+        "weight": 60,
+        "checkType": "ExecutionSayContains",
+        "inputs": [],
+        "expectedOutputs": ["開門", "歡迎光臨"],
+        "tolerance": 2,
+        "failureHint": "兩句話都要出現，先後順序沒有關係。"
+      }
+    ]
+  }
+}

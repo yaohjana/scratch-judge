@@ -1,0 +1,98 @@
+{
+  "code": "E10",
+  "title": "【冒險者】攝氏轉華氏溫度計",
+  "difficulty": "Basic",
+  "category": "科學單位換算",
+  "xpReward": 110,
+  "orderIndex": 30,
+  "isActive": true,
+  "story": "國外新聞常常使用華氏溫度 (°F)！換算公式是：華氏 = 攝氏 × 1.8 + 32。寫個溫度換算小幫手吧！",
+  "description": "詢問攝氏溫度 C，套用公式 C × 1.8 + 32 算出華氏溫度並說出來。",
+  "inputSpec": "輸入 1 個數字 C。",
+  "outputSpec": "說出換算後的華氏溫度數值。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "((C) * (1.8)) + (32)",
+      "opcode": "operator_add"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "攝氏溫度："
+    },
+    {
+      "type": "set_var",
+      "param1": "華氏",
+      "param2": "{answer} * 1.8 + 32"
+    },
+    {
+      "type": "say_var",
+      "param1": "華氏"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_multiply",
+      "operator_add"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 4,
+    "testCases": [
+      {
+        "name": "測資 #1：乘加結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：0°C -> 32°F",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "0"
+        ],
+        "expectedOutputs": [
+          "32"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：100°C -> 212°F",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "100"
+        ],
+        "expectedOutputs": [
+          "212"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：25°C -> 77°F",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "25"
+        ],
+        "expectedOutputs": [
+          "77"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

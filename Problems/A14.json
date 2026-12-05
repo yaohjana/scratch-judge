@@ -1,0 +1,128 @@
+{
+  "code": "A14",
+  "title": "【大師殿堂】完全平方數檢定",
+  "difficulty": "Advanced",
+  "category": "平方根與整數判定",
+  "xpReward": 270,
+  "orderIndex": 74,
+  "isActive": true,
+  "story": "給定一個非負整數 N，如何判斷它是不是某個整數的平方（如 49 = 7²、144 = 12²）？試試開根號取整數再平方回去！",
+  "description": "詢問非負整數 N，計算 `r = floor(sqrt(N))`，若 `r * r = N` 說出「完全平方數」，否則說出「否」。",
+  "inputSpec": "輸入 1 個非負整數 N。",
+  "outputSpec": "說出「完全平方數」或「否」。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "sqrt(N) 與 floor(...)",
+      "opcode": "operator_mathop"
+    },
+    {
+      "category": "control",
+      "label": "如果...那麼...否則",
+      "opcode": "control_if_else"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "N"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "r",
+      "param2": "floor(sqrt({N}))"
+    },
+    {
+      "type": "set_var",
+      "param1": "sq",
+      "param2": "{r} * {r}"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{sq} = {N}"
+    },
+    {
+      "type": "say",
+      "param1": "完全平方數"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say",
+      "param1": "否"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_mathop",
+      "operator_multiply",
+      "control_if_else"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 7,
+    "testCases": [
+      {
+        "name": "測資 #1：數學函式檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：49 -> 完全平方數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "49"
+        ],
+        "expectedOutputs": [
+          "完全平方數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：144 -> 完全平方數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "144"
+        ],
+        "expectedOutputs": [
+          "完全平方數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：50 -> 否",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "50"
+        ],
+        "expectedOutputs": [
+          "否"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

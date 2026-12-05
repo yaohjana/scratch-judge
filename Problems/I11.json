@@ -1,0 +1,138 @@
+{
+  "code": "I11",
+  "title": "【勇者試煉】正因數總和祭壇",
+  "difficulty": "Intermediate",
+  "category": "因數累加計算",
+  "xpReward": 195,
+  "orderIndex": 51,
+  "isActive": true,
+  "story": "把上一關找到的因數全部加起來，就是「因數總和」！（例如 6 的因數是 1, 2, 3, 6，總和為 12）。",
+  "description": "詢問正整數 N，找出 1 到 N 中所有能整除 N 的正因數，將它們全部相加並說出總和。",
+  "inputSpec": "輸入 1 個正整數 N。",
+  "outputSpec": "說出 N 的所有正因數之和。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (N) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "variables",
+      "label": "變數 [總和] 改變 (i)",
+      "opcode": "data_changevariableby"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "N"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "總和",
+      "param2": "0"
+    },
+    {
+      "type": "set_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{N}"
+    },
+    {
+      "type": "if_start",
+      "param1": "{N} % {i} = 0"
+    },
+    {
+      "type": "change_var",
+      "param1": "總和",
+      "param2": "{i}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "change_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "總和"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "control_if",
+      "operator_mod"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：6 -> 12",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "6"
+        ],
+        "expectedOutputs": [
+          "12"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：12 -> 28",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "12"
+        ],
+        "expectedOutputs": [
+          "28"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：7 -> 8",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "7"
+        ],
+        "expectedOutputs": [
+          "8"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "code": "A13",
+  "title": "【大師殿堂】完全數尋寶獵人",
+  "difficulty": "Advanced",
+  "category": "完全數 (Perfect Number)",
+  "xpReward": 310,
+  "orderIndex": 73,
+  "isActive": true,
+  "story": "古希臘數學家將「所有真因數（小於自己的正因數）總和恰好等於自己」的數稱為「完全數」——例如 6 = 1 + 2 + 3、28 = 1 + 2 + 4 + 7 + 14！",
+  "description": "詢問大於 1 的正整數 N，檢查 1 到 N-1 中所有因數並相加，若總和等於 N 說出「完全數」，否則說出「非完全數」。",
+  "inputSpec": "輸入 1 個大於 1 的整數 N。",
+  "outputSpec": "說出「完全數」或「非完全數」。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (N - 1) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "control",
+      "label": "如果 ((真因數和) = (N)) 那麼...否則",
+      "opcode": "control_if_else"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "N"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "總和",
+      "param2": "0"
+    },
+    {
+      "type": "set_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "set_var",
+      "param1": "上限",
+      "param2": "{N} - 1"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{上限}"
+    },
+    {
+      "type": "if_start",
+      "param1": "{N} % {i} = 0"
+    },
+    {
+      "type": "change_var",
+      "param1": "總和",
+      "param2": "{i}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "change_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{總和} = {N}"
+    },
+    {
+      "type": "say",
+      "param1": "完全數"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say",
+      "param1": "非完全數"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "operator_mod",
+      "control_if_else"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 10,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：6 -> 完全數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "6"
+        ],
+        "expectedOutputs": [
+          "完全數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：28 -> 完全數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "28"
+        ],
+        "expectedOutputs": [
+          "完全數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：12 -> 非完全數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "12"
+        ],
+        "expectedOutputs": [
+          "非完全數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

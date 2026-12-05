@@ -1,0 +1,111 @@
+{
+  "code": "E14",
+  "title": "【冒險者】遊樂園門票分級",
+  "difficulty": "Basic",
+  "category": "年齡條件判斷",
+  "xpReward": 105,
+  "orderIndex": 34,
+  "isActive": true,
+  "story": "兒童節去遊樂園！售票規定：未滿 12 歲（小於 12）買「兒童票」，滿 12 歲以上（含 12 歲）買「全票」。",
+  "description": "詢問遊客年齡。若小於 12 說出「兒童票」，否則說出「全票」。",
+  "inputSpec": "輸入 1 個整數年齡。",
+  "outputSpec": "說出「兒童票」或「全票」。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "(詢問的答案) < (12)",
+      "opcode": "operator_lt"
+    },
+    {
+      "category": "control",
+      "label": "如果...那麼...否則",
+      "opcode": "control_if_else"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "年齡："
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{answer} < 12"
+    },
+    {
+      "type": "say",
+      "param1": "兒童票"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say",
+      "param1": "全票"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_if_else"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 5,
+    "testCases": [
+      {
+        "name": "測資 #1：條件結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：8 歲 -> 兒童票",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "8"
+        ],
+        "expectedOutputs": [
+          "兒童票"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：臨界值 12 歲 -> 全票",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "12"
+        ],
+        "expectedOutputs": [
+          "全票"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：15 歲 -> 全票",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "15"
+        ],
+        "expectedOutputs": [
+          "全票"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

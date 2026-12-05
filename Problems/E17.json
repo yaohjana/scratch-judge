@@ -1,0 +1,114 @@
+{
+  "code": "E17",
+  "title": "【冒險者】分糖果算餘數",
+  "difficulty": "Basic",
+  "category": "雙變數取餘數",
+  "xpReward": 110,
+  "orderIndex": 37,
+  "isActive": true,
+  "story": "班上有 A 顆糖果要平分給 B 位同學，每人盡量分到一樣多，請問最後會「剩下」幾顆糖果呢？",
+  "description": "依序詢問總糖果數 A 與人數 B，使用取餘數積木計算 A 除以 B 的餘數並說出來。",
+  "inputSpec": "依序輸入 2 個正整數 A、B。",
+  "outputSpec": "說出平分後剩下的餘數。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "(A) 除以 (B) 的餘數",
+      "opcode": "operator_mod"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "糖果數 A"
+    },
+    {
+      "type": "set_var",
+      "param1": "A",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "人數 B"
+    },
+    {
+      "type": "set_var",
+      "param1": "B",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "餘數",
+      "param2": "{A} % {B}"
+    },
+    {
+      "type": "say_var",
+      "param1": "餘數"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_mod"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：取餘數積木檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：23 % 5 = 3",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "23",
+          "5"
+        ],
+        "expectedOutputs": [
+          "3"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：20 % 4 = 0",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "20",
+          "4"
+        ],
+        "expectedOutputs": [
+          "0"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：7 % 10 = 7",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "7",
+          "10"
+        ],
+        "expectedOutputs": [
+          "7"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

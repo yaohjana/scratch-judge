@@ -1,0 +1,170 @@
+{
+  "code": "A02",
+  "title": "【大師殿堂】質數鑑定鍊金術",
+  "difficulty": "Advanced",
+  "category": "數論與因數計數演算法",
+  "xpReward": 280,
+  "orderIndex": 62,
+  "isActive": true,
+  "story": "鍊金術師發現只有「質數」編號的能量結晶才能打造傳說武器！質數除了 1 和它自己以外沒有其他因數（即正因數恰好只有 2 個）。",
+  "description": "詢問大於等於 2 的整數 N，使用迴圈統計 N 有幾個正因數，若因數個數恰為 2 說出「質數」，否則說出「合數」。",
+  "inputSpec": "輸入 1 個大於等於 2 的整數 N。",
+  "outputSpec": "若為質數說出「質數」，否則說出「合數」。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (N) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "operators",
+      "label": "((N) 除以 (i) 的餘數) = (0)",
+      "opcode": "operator_mod"
+    },
+    {
+      "category": "control",
+      "label": "如果 ((因數個數) = (2)) 那麼...否則",
+      "opcode": "control_if_else"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "請輸入 >= 2 的整數："
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "因數個數",
+      "param2": "0"
+    },
+    {
+      "type": "set_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{N}"
+    },
+    {
+      "type": "if_start",
+      "param1": "{N} % {i} = 0"
+    },
+    {
+      "type": "change_var",
+      "param1": "因數個數",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "change_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{因數個數} = 2"
+    },
+    {
+      "type": "say",
+      "param1": "質數"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say",
+      "param1": "合數"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "operator_mod",
+      "control_if_else"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 10,
+    "testCases": [
+      {
+        "name": "測資 #1：演算法結構檢查",
+        "weight": 20,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：7 -> 質數",
+        "weight": 20,
+        "checkType": "ExecutionSayContains",
+        "inputs": [
+          "7"
+        ],
+        "expectedOutputs": [
+          "質數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：12 -> 合數",
+        "weight": 20,
+        "checkType": "ExecutionSayContains",
+        "inputs": [
+          "12"
+        ],
+        "expectedOutputs": [
+          "合數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：29 -> 質數",
+        "weight": 20,
+        "checkType": "ExecutionSayContains",
+        "inputs": [
+          "29"
+        ],
+        "expectedOutputs": [
+          "質數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #5：49 -> 合數",
+        "weight": 20,
+        "checkType": "ExecutionSayContains",
+        "inputs": [
+          "49"
+        ],
+        "expectedOutputs": [
+          "合數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

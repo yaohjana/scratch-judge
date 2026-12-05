@@ -1,0 +1,135 @@
+{
+  "code": "I13",
+  "title": "【勇者試煉】閏年星象占卜師",
+  "difficulty": "Intermediate",
+  "category": "複合邏輯運算 (且/或)",
+  "xpReward": 200,
+  "orderIndex": 53,
+  "isActive": true,
+  "story": "西元年分為閏年與平年：只要年份「是 400 的倍數」或者「是 4 的倍數『且』不是 100 的倍數」，就是閏年！",
+  "description": "詢問西元年份 Y，使用邏輯運算判斷並說出「閏年」或「平年」。",
+  "inputSpec": "輸入 1 個西元年份 Y。",
+  "outputSpec": "說出「閏年」或「平年」。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "(... ) 或 (... )",
+      "opcode": "operator_or"
+    },
+    {
+      "category": "operators",
+      "label": "(... ) 且 (... )",
+      "opcode": "operator_and"
+    },
+    {
+      "category": "operators",
+      "label": "不成立 (...)",
+      "opcode": "operator_not"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "請輸入年份："
+    },
+    {
+      "type": "set_var",
+      "param1": "Y",
+      "param2": "{answer}"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "({Y} % 400 = 0) || ({Y} % 4 = 0 && {Y} % 100 != 0)"
+    },
+    {
+      "type": "say",
+      "param1": "閏年"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say",
+      "param1": "平年"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_mod",
+      "control_if_else"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 7,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 20,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：2024 -> 閏年",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "2024"
+        ],
+        "expectedOutputs": [
+          "閏年"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：2000 -> 閏年",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "2000"
+        ],
+        "expectedOutputs": [
+          "閏年"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：1900 -> 平年",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "1900"
+        ],
+        "expectedOutputs": [
+          "平年"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #5：2023 -> 平年",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "2023"
+        ],
+        "expectedOutputs": [
+          "平年"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

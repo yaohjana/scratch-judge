@@ -1,0 +1,94 @@
+{
+  "code": "B13",
+  "title": "【新手村】正六邊形蜂巢工坊",
+  "difficulty": "Beginner",
+  "category": "正六邊形幾何",
+  "xpReward": 75,
+  "orderIndex": 13,
+  "isActive": true,
+  "story": "蜜蜂的蜂巢是最省空間的正六邊形！每次轉彎的角度是 360 ÷ 6 = 60 度。",
+  "description": "從 (0, 0) 出發，使用「重複 6 次」包住「移動 60 點」與「右轉 60 度」，完成後說出「六邊形完成」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "使用重複迴圈回到 (0, 0) 並說出「六邊形完成」。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (6) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "motion",
+      "label": "右轉 (60) 度",
+      "opcode": "motion_turnright"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "0",
+      "param2": "0"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "6"
+    },
+    {
+      "type": "move",
+      "param1": "60"
+    },
+    {
+      "type": "turn_right",
+      "param1": "60"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say",
+      "param1": "六邊形完成"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "control_repeat",
+      "motion_movesteps",
+      "motion_turnright"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [
+      {
+        "parentOpcode": "control_repeat",
+        "childOpcode": "motion_movesteps",
+        "description": "移動積木必須放在重複迴圈內"
+      }
+    ],
+    "minBlocks": 5,
+    "testCases": [
+      {
+        "name": "測資 #1：迴圈結構檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：回到原點 (0, 0)",
+        "weight": 60,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "六邊形完成"
+        ],
+        "expectedX": 0,
+        "expectedY": 0,
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

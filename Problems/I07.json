@@ -1,0 +1,132 @@
+{
+  "code": "I07",
+  "title": "【勇者試煉】次方能量放大器",
+  "difficulty": "Intermediate",
+  "category": "指數連乘迴圈",
+  "xpReward": 180,
+  "orderIndex": 47,
+  "isActive": true,
+  "story": "輸入底數 A 與指數 B，如何用迴圈算出 A 的 B 次方（$A^B$）？只要把「1」重複乘以 A 共 B 次就行了！",
+  "description": "依序詢問底數 A 與非負整數指數 B，計算 A 的 B 次方並說出結果（任何數的 0 次方為 1）。",
+  "inputSpec": "依序輸入 2 個整數 A、B。",
+  "outputSpec": "說出 A^B 的數值。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (B) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "operators",
+      "label": "(結果) * (A)",
+      "opcode": "operator_multiply"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "A"
+    },
+    {
+      "type": "set_var",
+      "param1": "A",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "B"
+    },
+    {
+      "type": "set_var",
+      "param1": "B",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "結果",
+      "param2": "1"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{B}"
+    },
+    {
+      "type": "set_var",
+      "param1": "結果",
+      "param2": "{結果} * {A}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "結果"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "operator_multiply"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 7,
+    "testCases": [
+      {
+        "name": "測資 #1：迴圈結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：2^5 = 32",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "2",
+          "5"
+        ],
+        "expectedOutputs": [
+          "32"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：3^4 = 81",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "3",
+          "4"
+        ],
+        "expectedOutputs": [
+          "81"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：5^0 = 1",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "5",
+          "0"
+        ],
+        "expectedOutputs": [
+          "1"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

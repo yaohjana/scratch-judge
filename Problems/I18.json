@@ -1,0 +1,148 @@
+{
+  "code": "I18",
+  "title": "【勇者試煉】存錢筒達標日",
+  "difficulty": "Intermediate",
+  "category": "條件迴圈 (repeat until)",
+  "xpReward": 200,
+  "orderIndex": 58,
+  "isActive": true,
+  "story": "你想買一台新單車！每天固定存 D 元，目標是存到 T 元。使用「重複直到 (存款 ≥ 目標)」來算算看需要存幾天吧！",
+  "description": "依序詢問每天存的金額 D 與目標金額 T，用「重複直到」迴圈每天累加存款並把天數加 1，達標後說出天數。",
+  "inputSpec": "依序輸入 2 個正整數 D、T。",
+  "outputSpec": "說出達到或超過目標所需的最少天數。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複直到 ((存款) >= (T))",
+      "opcode": "control_repeat_until"
+    },
+    {
+      "category": "variables",
+      "label": "變數 [天數] 改變 (1)",
+      "opcode": "data_changevariableby"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "每日存款 D"
+    },
+    {
+      "type": "set_var",
+      "param1": "D",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "目標 T"
+    },
+    {
+      "type": "set_var",
+      "param1": "T",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "存款",
+      "param2": "0"
+    },
+    {
+      "type": "set_var",
+      "param1": "天數",
+      "param2": "0"
+    },
+    {
+      "type": "repeat_until_start",
+      "param1": "{存款} >= {T}"
+    },
+    {
+      "type": "change_var",
+      "param1": "存款",
+      "param2": "{D}"
+    },
+    {
+      "type": "change_var",
+      "param1": "天數",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "天數"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat_until",
+      "data_changevariableby"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [
+      {
+        "parentOpcode": "control_repeat_until",
+        "childOpcode": "data_changevariableby",
+        "description": "變數更新必須放在「重複直到」迴圈內"
+      }
+    ],
+    "minBlocks": 7,
+    "testCases": [
+      {
+        "name": "測資 #1：重複直到迴圈檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：日存10 目標35 -> 4天",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10",
+          "35"
+        ],
+        "expectedOutputs": [
+          "4"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：日存15 目標45 -> 3天",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "15",
+          "45"
+        ],
+        "expectedOutputs": [
+          "3"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：日存20 目標10 -> 1天",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "20",
+          "10"
+        ],
+        "expectedOutputs": [
+          "1"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

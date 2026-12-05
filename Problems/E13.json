@@ -1,0 +1,129 @@
+{
+  "code": "E13",
+  "title": "【冒險者】兩數比大小",
+  "difficulty": "Basic",
+  "category": "比較選大值",
+  "xpReward": 110,
+  "orderIndex": 33,
+  "isActive": true,
+  "story": "兩位騎士比拚戰力，輸入兩個數字，請裁判說出比較大的那個數字！",
+  "description": "依序詢問兩個數字 A 與 B，比較後說出較大的數值（若相等則說出該數值）。",
+  "inputSpec": "依序輸入 2 個整數。",
+  "outputSpec": "說出較大的數值。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "如果 ((A) > (B)) 那麼...否則",
+      "opcode": "control_if_else"
+    },
+    {
+      "category": "operators",
+      "label": "(A) > (B)",
+      "opcode": "operator_gt"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "A"
+    },
+    {
+      "type": "set_var",
+      "param1": "A",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "B"
+    },
+    {
+      "type": "set_var",
+      "param1": "B",
+      "param2": "{answer}"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{A} > {B}"
+    },
+    {
+      "type": "say_var",
+      "param1": "A"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say_var",
+      "param1": "B"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_if_else",
+      "operator_gt"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：比較積木檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：[18, 25] -> 25",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "18",
+          "25"
+        ],
+        "expectedOutputs": [
+          "25"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：[99, 42] -> 99",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "99",
+          "42"
+        ],
+        "expectedOutputs": [
+          "99"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：[10, 10] -> 10",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10",
+          "10"
+        ],
+        "expectedOutputs": [
+          "10"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

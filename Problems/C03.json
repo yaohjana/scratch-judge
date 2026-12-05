@@ -1,0 +1,72 @@
+{
+  "code": "C03",
+  "title": "【傳令密室】帶名字的迎接",
+  "difficulty": "Citadel",
+  "category": "變數搭配廣播",
+  "xpReward": 140,
+  "orderIndex": 203,
+  "isActive": false,
+  "story": "廣播只負責喊一聲，名字要先放進變數。守衛聽到「迎接」，就用變數裡的名字打招呼。",
+  "description": "詢問名字，把答案放進變數「名字」，再廣播「迎接」。另一個角色收到「迎接」時，用字串組合說出「歡迎，」加上名字。變數請設成所有角色都能用。",
+  "inputSpec": "輸入 1 個名字。",
+  "outputSpec": "說出「歡迎，{名字}」。",
+  "hints": [
+    {
+      "category": "sensing",
+      "label": "詢問並等待",
+      "opcode": "sensing_askandwait"
+    },
+    {
+      "category": "variables",
+      "label": "變數（名字）設為詢問的答案",
+      "opcode": "data_setvariableto"
+    },
+    {
+      "category": "events",
+      "label": "廣播（迎接）",
+      "opcode": "event_broadcast"
+    },
+    {
+      "category": "operators",
+      "label": "字串組合（歡迎，）和（名字）",
+      "opcode": "operator_join"
+    }
+  ],
+  "recommendedSteps": [],
+  "judge": {
+    "requiredHatOpcodes": ["event_whenflagclicked", "event_whenbroadcastreceived"],
+    "requiredOpcodes": ["sensing_askandwait", "data_setvariableto", "event_broadcast", "event_whenbroadcastreceived", "operator_join", "looks_say"],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：先存名字再廣播",
+        "weight": 30,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "名字要放進變數，再廣播「迎接」。"
+      },
+      {
+        "name": "測資 #2：輸入 小明",
+        "weight": 35,
+        "checkType": "ExecutionSayExact",
+        "inputs": ["小明"],
+        "expectedOutputs": ["歡迎，小明"],
+        "tolerance": 2,
+        "failureHint": "收到迎接後，說出「歡迎，」接上變數裡的名字。"
+      },
+      {
+        "name": "測資 #3：輸入 小華",
+        "weight": 35,
+        "checkType": "ExecutionSayExact",
+        "inputs": ["小華"],
+        "expectedOutputs": ["歡迎，小華"],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

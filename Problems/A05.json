@@ -1,0 +1,160 @@
+{
+  "code": "A05",
+  "title": "【大師殿堂】全距計算分析師",
+  "difficulty": "Advanced",
+  "category": "資料統計全距 (Range)",
+  "xpReward": 260,
+  "orderIndex": 65,
+  "isActive": true,
+  "story": "統計學中的「全距 (Range)」等於這組資料的「最大值減去最小值」，能看出數據分散的程度！",
+  "description": "依序詢問 5 個整數，同時紀錄最大值與最小值，最後計算並說出「最大值 - 最小值」。",
+  "inputSpec": "依序輸入 5 個整數。",
+  "outputSpec": "說出這 5 個數字的全距。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "(最大值) - (最小值)",
+      "opcode": "operator_subtract"
+    },
+    {
+      "category": "control",
+      "label": "重複 (4) 次",
+      "opcode": "control_repeat"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "第1個數"
+    },
+    {
+      "type": "set_var",
+      "param1": "最大值",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "最小值",
+      "param2": "{answer}"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "4"
+    },
+    {
+      "type": "ask",
+      "param1": "下一個數"
+    },
+    {
+      "type": "if_start",
+      "param1": "{answer} > {最大值}"
+    },
+    {
+      "type": "set_var",
+      "param1": "最大值",
+      "param2": "{answer}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "if_start",
+      "param1": "{answer} < {最小值}"
+    },
+    {
+      "type": "set_var",
+      "param1": "最小值",
+      "param2": "{answer}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "set_var",
+      "param1": "全距",
+      "param2": "{最大值} - {最小值}"
+    },
+    {
+      "type": "say_var",
+      "param1": "全距"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "operator_subtract"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 9,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：[10,50,20,80,30] -> 70",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10",
+          "50",
+          "20",
+          "80",
+          "30"
+        ],
+        "expectedOutputs": [
+          "70"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：[-10,0,15,5,-5] -> 25",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "-10",
+          "0",
+          "15",
+          "5",
+          "-5"
+        ],
+        "expectedOutputs": [
+          "25"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：[7,7,7,7,7] -> 0",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "7",
+          "7",
+          "7",
+          "7",
+          "7"
+        ],
+        "expectedOutputs": [
+          "0"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "code": "E08",
+  "title": "【冒險者】長方形周長計算器",
+  "difficulty": "Basic",
+  "category": "複合四則運算",
+  "xpReward": 105,
+  "orderIndex": 28,
+  "isActive": true,
+  "story": "想替長方形菜園圍上木頭柵欄，需要買多長的柵欄呢？提醒你：周長 = (長 + 寬) × 2。",
+  "description": "依序詢問長方形的「長」與「寬」，計算並說出周長 (長 + 寬) × 2。",
+  "inputSpec": "依序輸入 2 個正數：長、寬。",
+  "outputSpec": "說出周長數值。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "((長) + (寬)) * (2)",
+      "opcode": "operator_multiply"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "長"
+    },
+    {
+      "type": "set_var",
+      "param1": "長",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "寬"
+    },
+    {
+      "type": "set_var",
+      "param1": "寬",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "周長",
+      "param2": "({長} + {寬}) * 2"
+    },
+    {
+      "type": "say_var",
+      "param1": "周長"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_add",
+      "operator_multiply"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：(8+5)*2 = 26",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "8",
+          "5"
+        ],
+        "expectedOutputs": [
+          "26"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：(10+15)*2 = 50",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10",
+          "15"
+        ],
+        "expectedOutputs": [
+          "50"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：(7+7)*2 = 28",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "7",
+          "7"
+        ],
+        "expectedOutputs": [
+          "28"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

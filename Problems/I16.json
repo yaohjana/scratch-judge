@@ -1,0 +1,145 @@
+{
+  "code": "I16",
+  "title": "【勇者試煉】五科及格科目統計",
+  "difficulty": "Intermediate",
+  "category": "迴圈讀取多筆輸入",
+  "xpReward": 190,
+  "orderIndex": 56,
+  "isActive": true,
+  "story": "五科考試成績逐一輸入電腦，請統計總共有幾科及格（大於等於 60 分）！",
+  "description": "使用「重複 5 次」依序詢問 5 個分數，每當分數 ≥ 60 就將計數器加 1，最後說出及格科目數。",
+  "inputSpec": "依序輸入 5 個分數。",
+  "outputSpec": "說出及格（≥ 60）的科目總數。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (5) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "sensing",
+      "label": "詢問 (...) 並等待",
+      "opcode": "sensing_askandwait"
+    },
+    {
+      "category": "control",
+      "label": "如果 (...) 那麼",
+      "opcode": "control_if"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "set_var",
+      "param1": "及格數",
+      "param2": "0"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "5"
+    },
+    {
+      "type": "ask",
+      "param1": "輸入分數："
+    },
+    {
+      "type": "if_start",
+      "param1": "{answer} >= 60"
+    },
+    {
+      "type": "change_var",
+      "param1": "及格數",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "及格數"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "control_repeat",
+      "sensing_askandwait",
+      "control_if"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [
+      {
+        "parentOpcode": "control_repeat",
+        "childOpcode": "sensing_askandwait",
+        "description": "詢問積木必須放在重複 5 次迴圈裡面"
+      }
+    ],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：迴圈輸入結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：[80,55,60,92,40] -> 3",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "80",
+          "55",
+          "60",
+          "92",
+          "40"
+        ],
+        "expectedOutputs": [
+          "3"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：全及格 -> 5",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "60",
+          "70",
+          "80",
+          "90",
+          "100"
+        ],
+        "expectedOutputs": [
+          "5"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：全不及格 -> 0",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "40",
+          "50",
+          "59",
+          "30",
+          "20"
+        ],
+        "expectedOutputs": [
+          "0"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

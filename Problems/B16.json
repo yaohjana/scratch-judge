@@ -1,0 +1,85 @@
+{
+  "code": "B16",
+  "title": "【新手村】啦啦隊三連歡呼",
+  "difficulty": "Beginner",
+  "category": "迴圈輸出序列",
+  "xpReward": 70,
+  "orderIndex": 16,
+  "isActive": true,
+  "story": "運動會就要到了！請用迴圈讓貓咪重複喊出三次「加油！」，最後再大喊一聲「必勝！」替班上應援。",
+  "description": "使用「重複 3 次」說出「加油！」，迴圈結束後再說出「必勝！」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "必須使用 control_repeat，依序說出「加油！」「加油！」「加油！」「必勝！」。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (3) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "looks",
+      "label": "說出 [加油！]",
+      "opcode": "looks_say"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "repeat_start",
+      "param1": "3"
+    },
+    {
+      "type": "say",
+      "param1": "加油！"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say",
+      "param1": "必勝！"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "control_repeat",
+      "looks_say"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [
+      {
+        "parentOpcode": "control_repeat",
+        "childOpcode": "looks_say",
+        "description": "「說出」必須放在重複迴圈裡面"
+      }
+    ],
+    "minBlocks": 4,
+    "testCases": [
+      {
+        "name": "測資 #1：迴圈結構檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：歡呼順序檢查",
+        "weight": 60,
+        "checkType": "ExecutionSayExact",
+        "inputs": [],
+        "expectedOutputs": [
+          "加油！",
+          "加油！",
+          "加油！",
+          "必勝！"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

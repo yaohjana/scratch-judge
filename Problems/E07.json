@@ -1,0 +1,114 @@
+{
+  "code": "E07",
+  "title": "【冒險者】長方形面積計算器",
+  "difficulty": "Basic",
+  "category": "乘法運算應用",
+  "xpReward": 100,
+  "orderIndex": 27,
+  "isActive": true,
+  "story": "農夫想知道長方形麥田的面積是多少平方公尺，請依序詢問長與寬，替他算出來！",
+  "description": "依序詢問長方形的「長」與「寬」，計算面積 = 長 × 寬 並說出答案。",
+  "inputSpec": "依序輸入 2 個正數：長、寬。",
+  "outputSpec": "說出面積數值。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "(長) * (寬)",
+      "opcode": "operator_multiply"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "長"
+    },
+    {
+      "type": "set_var",
+      "param1": "長",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "寬"
+    },
+    {
+      "type": "set_var",
+      "param1": "寬",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "面積",
+      "param2": "{長} * {寬}"
+    },
+    {
+      "type": "say_var",
+      "param1": "面積"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_multiply"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：乘法結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：8 * 5 = 40",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "8",
+          "5"
+        ],
+        "expectedOutputs": [
+          "40"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：12 * 10 = 120",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "12",
+          "10"
+        ],
+        "expectedOutputs": [
+          "120"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：3.5 * 4 = 14",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "3.5",
+          "4"
+        ],
+        "expectedOutputs": [
+          "14"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

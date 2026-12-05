@@ -1,0 +1,143 @@
+{
+  "code": "I10",
+  "title": "【勇者試煉】正因數探測儀",
+  "difficulty": "Intermediate",
+  "category": "因數試除法",
+  "xpReward": 190,
+  "orderIndex": 50,
+  "isActive": true,
+  "story": "只要 N 除以 i 的餘數等於 0，就表示 i 是 N 的因數！請統計正整數 N 總共有幾個正因數。",
+  "description": "詢問正整數 N，使用迴圈從 1 測試到 N，計算共有幾個數能整除 N，並說出這個數量。",
+  "inputSpec": "輸入 1 個正整數 N。",
+  "outputSpec": "說出 N 的正因數總個數。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (N) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "operators",
+      "label": "(N) 除以 (i) 的餘數",
+      "opcode": "operator_mod"
+    },
+    {
+      "category": "variables",
+      "label": "變數 [個數] 改變 (1)",
+      "opcode": "data_changevariableby"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "N"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "個數",
+      "param2": "0"
+    },
+    {
+      "type": "set_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{N}"
+    },
+    {
+      "type": "if_start",
+      "param1": "{N} % {i} = 0"
+    },
+    {
+      "type": "change_var",
+      "param1": "個數",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "change_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "個數"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "control_if",
+      "operator_mod"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：12 有 6 個因數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "12"
+        ],
+        "expectedOutputs": [
+          "6"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：7 有 2 個因數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "7"
+        ],
+        "expectedOutputs": [
+          "2"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：16 有 5 個因數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "16"
+        ],
+        "expectedOutputs": [
+          "5"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "code": "I08",
+  "title": "【勇者試煉】九九乘法表專欄",
+  "difficulty": "Intermediate",
+  "category": "固定次輸出序列",
+  "xpReward": 180,
+  "orderIndex": 48,
+  "isActive": true,
+  "story": "小學背過九九乘法表，現在讓電腦幫你列出指定數字 K 的 1 倍到 9 倍！",
+  "description": "詢問整數 K，使用「重複 9 次」依序說出 K×1、K×2、...、K×9 的數值。",
+  "inputSpec": "輸入 1 個整數 K。",
+  "outputSpec": "依序說出 9 個數字：K*1 到 K*9。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (9) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "looks",
+      "label": "說出 (K * i)",
+      "opcode": "looks_say"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "K"
+    },
+    {
+      "type": "set_var",
+      "param1": "K",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "9"
+    },
+    {
+      "type": "set_var",
+      "param1": "積",
+      "param2": "{K} * {i}"
+    },
+    {
+      "type": "say_var",
+      "param1": "積"
+    },
+    {
+      "type": "change_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "operator_multiply"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：迴圈結構檢查",
+        "weight": 20,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：7 的乘法表",
+        "weight": 40,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "7"
+        ],
+        "expectedOutputs": [
+          "7",
+          "14",
+          "21",
+          "28",
+          "35",
+          "42",
+          "49",
+          "56",
+          "63"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：3 的乘法表",
+        "weight": 40,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "3"
+        ],
+        "expectedOutputs": [
+          "3",
+          "6",
+          "9",
+          "12",
+          "15",
+          "18",
+          "21",
+          "24",
+          "27"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

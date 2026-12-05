@@ -1,0 +1,139 @@
+{
+  "code": "A04",
+  "title": "【大師殿堂】深淵最小值探測器",
+  "difficulty": "Advanced",
+  "category": "最小值搜尋演算法",
+  "xpReward": 240,
+  "orderIndex": 64,
+  "isActive": true,
+  "story": "探險隊要走過五座峽谷，必須找出深度最淺或海拔最低的「最小值」作為安全營地！",
+  "description": "依序詢問 5 個整數，比較並找出其中的「最小值」後說出。",
+  "inputSpec": "依序輸入 5 個整數。",
+  "outputSpec": "說出 5 個數字中的最小值。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "如果 ((詢問的答案) < (最小值)) 那麼",
+      "opcode": "control_if"
+    },
+    {
+      "category": "control",
+      "label": "重複 (4) 次",
+      "opcode": "control_repeat"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "第1個數"
+    },
+    {
+      "type": "set_var",
+      "param1": "最小值",
+      "param2": "{answer}"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "4"
+    },
+    {
+      "type": "ask",
+      "param1": "下一個數"
+    },
+    {
+      "type": "if_start",
+      "param1": "{answer} < {最小值}"
+    },
+    {
+      "type": "set_var",
+      "param1": "最小值",
+      "param2": "{answer}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "最小值"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "control_if",
+      "operator_lt"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：[12,45,7,89,34] -> 7",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "12",
+          "45",
+          "7",
+          "89",
+          "34"
+        ],
+        "expectedOutputs": [
+          "7"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：[-5,-12,-1,-88,-3] -> -88",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "-5",
+          "-12",
+          "-1",
+          "-88",
+          "-3"
+        ],
+        "expectedOutputs": [
+          "-88"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：[100,90,80,70,60] -> 60",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "100",
+          "90",
+          "80",
+          "70",
+          "60"
+        ],
+        "expectedOutputs": [
+          "60"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

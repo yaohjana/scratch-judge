@@ -1,0 +1,104 @@
+{
+  "code": "B17",
+  "title": "【新手村】階梯攀登練習",
+  "difficulty": "Beginner",
+  "category": "迴圈座標位移",
+  "xpReward": 80,
+  "orderIndex": 17,
+  "isActive": true,
+  "story": "通往聖殿的階梯共有 4 階，每踏上一階 X 會往右增加 30、Y 會往上增加 20。請計算並走到第 4 階頂端！",
+  "description": "從 (0, 0) 出發，使用「重複 4 次」包住「x 改變 30」與「y 改變 20」，最後說出「攻頂成功」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "到達座標 (120, 80) 並說出「攻頂成功」。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (4) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "motion",
+      "label": "x 改變 (30)",
+      "opcode": "motion_changexby"
+    },
+    {
+      "category": "motion",
+      "label": "y 改變 (20)",
+      "opcode": "motion_changeyby"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "0",
+      "param2": "0"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "4"
+    },
+    {
+      "type": "change_x",
+      "param1": "30"
+    },
+    {
+      "type": "change_y",
+      "param1": "20"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say",
+      "param1": "攻頂成功"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "control_repeat",
+      "motion_changexby",
+      "motion_changeyby"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [
+      {
+        "parentOpcode": "control_repeat",
+        "childOpcode": "motion_changexby",
+        "description": "x 改變必須放在迴圈內"
+      },
+      {
+        "parentOpcode": "control_repeat",
+        "childOpcode": "motion_changeyby",
+        "description": "y 改變必須放在迴圈內"
+      }
+    ],
+    "minBlocks": 5,
+    "testCases": [
+      {
+        "name": "測資 #1：階梯迴圈檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：攻頂座標 (120, 80)",
+        "weight": 60,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "攻頂成功"
+        ],
+        "expectedX": 120,
+        "expectedY": 80,
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

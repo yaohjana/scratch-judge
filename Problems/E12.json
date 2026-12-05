@@ -1,0 +1,130 @@
+{
+  "code": "E12",
+  "title": "【冒險者】正數負數或零",
+  "difficulty": "Basic",
+  "category": "三向巢狀條件判斷",
+  "xpReward": 120,
+  "orderIndex": 32,
+  "isActive": true,
+  "story": "數字分成三大家族：大於 0 的「正數」、小於 0 的「負數」、以及不多不少的「零」。用兩層「如果...那麼...否則」來分類吧！",
+  "description": "詢問一個數字。大於 0 說出「正數」；小於 0 說出「負數」；等於 0 說出「零」。",
+  "inputSpec": "輸入 1 個數字。",
+  "outputSpec": "說出「正數」、「負數」或「零」。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "如果...那麼...否則",
+      "opcode": "control_if_else"
+    },
+    {
+      "category": "operators",
+      "label": "(x) > (0)",
+      "opcode": "operator_gt"
+    },
+    {
+      "category": "operators",
+      "label": "(x) < (0)",
+      "opcode": "operator_lt"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "請輸入數字："
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{answer} > 0"
+    },
+    {
+      "type": "say",
+      "param1": "正數"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{answer} < 0"
+    },
+    {
+      "type": "say",
+      "param1": "負數"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say",
+      "param1": "零"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_if_else"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：雙重分支結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：15 -> 正數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "15"
+        ],
+        "expectedOutputs": [
+          "正數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：-7 -> 負數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "-7"
+        ],
+        "expectedOutputs": [
+          "負數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：0 -> 零",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "0"
+        ],
+        "expectedOutputs": [
+          "零"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

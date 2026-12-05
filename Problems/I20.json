@@ -1,0 +1,144 @@
+{
+  "code": "I20",
+  "title": "【勇者試煉】雙重倍數試煉",
+  "difficulty": "Intermediate",
+  "category": "公倍數與迴圈條件",
+  "xpReward": 200,
+  "orderIndex": 60,
+  "isActive": true,
+  "story": "同時是「2 的倍數」且是「3 的倍數」的數字有什麼特徵呢？快用迴圈加上「且 (and)」條件來找出 1 到 N 中共有幾個吧！",
+  "description": "詢問正整數 N，統計 1 到 N 中同時被 2 和 3 整除的數字個數並說出結果。",
+  "inputSpec": "輸入 1 個正整數 N。",
+  "outputSpec": "說出符合條件的數字個數。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (N) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "operators",
+      "label": "(...) 且 (...)",
+      "opcode": "operator_and"
+    },
+    {
+      "category": "operators",
+      "label": "取餘數 mod",
+      "opcode": "operator_mod"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "N"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "數量",
+      "param2": "0"
+    },
+    {
+      "type": "set_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{N}"
+    },
+    {
+      "type": "if_start",
+      "param1": "{i} % 2 = 0 && {i} % 3 = 0"
+    },
+    {
+      "type": "change_var",
+      "param1": "數量",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "change_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "數量"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "control_if",
+      "operator_and",
+      "operator_mod"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：邏輯與餘數結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：N=20 -> 3 (6,12,18)",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "20"
+        ],
+        "expectedOutputs": [
+          "3"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：N=6 -> 1",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "6"
+        ],
+        "expectedOutputs": [
+          "1"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：N=5 -> 0",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "5"
+        ],
+        "expectedOutputs": [
+          "0"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

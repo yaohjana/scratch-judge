@@ -1,0 +1,134 @@
+{
+  "code": "E03",
+  "title": "【冒險者】梯形面積計算機",
+  "difficulty": "Basic",
+  "category": "變數與四則運算",
+  "xpReward": 130,
+  "orderIndex": 23,
+  "isActive": true,
+  "story": "國一數學課正在學幾何面積計算！請依序詢問梯形的「上底」、「下底」和「高」，存進變數後算出面積並說出來！",
+  "description": "依序使用 3 次「詢問並等待」，計算梯形面積 = (上底 + 下底) × 高 ÷ 2，最後說出計算出的面積數值。",
+  "inputSpec": "依序輸入 3 個數字：上底、下底、高。",
+  "outputSpec": "說出計算出的梯形面積數值。",
+  "hints": [
+    {
+      "category": "variables",
+      "label": "變數 [上底] 設為 (詢問的答案)",
+      "opcode": "data_setvariableto"
+    },
+    {
+      "category": "operators",
+      "label": "((上底 + 下底) * 高) / 2",
+      "opcode": "operator_divide"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "上底"
+    },
+    {
+      "type": "set_var",
+      "param1": "上底",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "下底"
+    },
+    {
+      "type": "set_var",
+      "param1": "下底",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "高"
+    },
+    {
+      "type": "set_var",
+      "param1": "高",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "面積",
+      "param2": "({上底} + {下底}) * {高} / 2"
+    },
+    {
+      "type": "say_var",
+      "param1": "面積"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "data_setvariableto",
+      "operator_add",
+      "operator_multiply",
+      "operator_divide"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：變數與四則運算積木檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：[4, 6, 5] -> 25",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "4",
+          "6",
+          "5"
+        ],
+        "expectedOutputs": [
+          "25"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：[10, 20, 8] -> 120",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10",
+          "20",
+          "8"
+        ],
+        "expectedOutputs": [
+          "120"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：小數 [3, 4, 5] -> 17.5",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "3",
+          "4",
+          "5"
+        ],
+        "expectedOutputs": [
+          "17.5"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

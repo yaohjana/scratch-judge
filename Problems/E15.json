@@ -1,0 +1,99 @@
+{
+  "code": "E15",
+  "title": "【冒險者】密碼核對守衛",
+  "difficulty": "Basic",
+  "category": "字串比對驗證",
+  "xpReward": 110,
+  "orderIndex": 35,
+  "isActive": true,
+  "story": "秘密基地的電子門鎖只有輸入正確的通關密語「scratch888」才會放行！",
+  "description": "詢問使用者輸入密碼。若等於「scratch888」，說出「密碼正確」；否則說出「拒絕進入」。",
+  "inputSpec": "輸入 1 個字串。",
+  "outputSpec": "說出「密碼正確」或「拒絕進入」。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "(詢問的答案) = [scratch888]",
+      "opcode": "operator_equals"
+    },
+    {
+      "category": "control",
+      "label": "如果...那麼...否則",
+      "opcode": "control_if_else"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "請輸入密碼："
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{answer} = scratch888"
+    },
+    {
+      "type": "say",
+      "param1": "密碼正確"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say",
+      "param1": "拒絕進入"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_equals",
+      "control_if_else"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 5,
+    "testCases": [
+      {
+        "name": "測資 #1：相等比對結構檢查",
+        "weight": 20,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：正確密碼 scratch888",
+        "weight": 40,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "scratch888"
+        ],
+        "expectedOutputs": [
+          "密碼正確"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：錯誤密碼 123456",
+        "weight": 40,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "123456"
+        ],
+        "expectedOutputs": [
+          "拒絕進入"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

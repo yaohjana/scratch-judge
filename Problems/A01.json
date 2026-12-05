@@ -1,0 +1,144 @@
+{
+  "code": "A01",
+  "title": "【大師殿堂】寶石戰力最大值搜尋",
+  "difficulty": "Advanced",
+  "category": "極值演算法",
+  "xpReward": 240,
+  "orderIndex": 61,
+  "isActive": true,
+  "story": "勇者剛收集了 5 顆能量寶石，每顆都有不同的戰力數值！請寫一個演算法，依序輸入 5 個數字並找出其中的「最大值」！",
+  "description": "連續詢問 5 個整數（建議先將第 1 個輸入設為最大值，再重複 4 次比較更新），最後說出最大值。",
+  "inputSpec": "依序輸入 5 個整數。",
+  "outputSpec": "說出 5 個數字中的最大值。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (4) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "control",
+      "label": "如果 ((詢問的答案) > (最大值)) 那麼",
+      "opcode": "control_if"
+    },
+    {
+      "category": "variables",
+      "label": "變數 [最大值] 設為 (詢問的答案)",
+      "opcode": "data_setvariableto"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "第1個數"
+    },
+    {
+      "type": "set_var",
+      "param1": "最大值",
+      "param2": "{answer}"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "4"
+    },
+    {
+      "type": "ask",
+      "param1": "下一個數"
+    },
+    {
+      "type": "if_start",
+      "param1": "{answer} > {最大值}"
+    },
+    {
+      "type": "set_var",
+      "param1": "最大值",
+      "param2": "{answer}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "最大值"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "control_if",
+      "data_setvariableto"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：迴圈與極值比較結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：[12,45,23,89,34] -> 89",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "12",
+          "45",
+          "23",
+          "89",
+          "34"
+        ],
+        "expectedOutputs": [
+          "89"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：[105,99,100,42,88] -> 105",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "105",
+          "99",
+          "100",
+          "42",
+          "88"
+        ],
+        "expectedOutputs": [
+          "105"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：全負數 [-50,-12,-88,-3,-25] -> -3",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "-50",
+          "-12",
+          "-88",
+          "-3",
+          "-25"
+        ],
+        "expectedOutputs": [
+          "-3"
+        ],
+        "tolerance": 2,
+        "failureHint": "提示：以第 1 個輸入當初始最大值才不會被負數難倒！"
+      }
+    ]
+  }
+}

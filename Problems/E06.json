@@ -1,0 +1,119 @@
+{
+  "code": "E06",
+  "title": "【冒險者】兩數相加心算王",
+  "difficulty": "Basic",
+  "category": "雙重輸入加法",
+  "xpReward": 100,
+  "orderIndex": 26,
+  "isActive": true,
+  "story": "兩位數的加法對電腦來說只是瞬間的事！依序詢問兩個數字並存進變數，算出它們的和吧。",
+  "description": "依序詢問兩個數字 A 與 B，計算並說出 A + B 的結果。",
+  "inputSpec": "依序輸入 2 個整數。",
+  "outputSpec": "說出兩數之和。",
+  "hints": [
+    {
+      "category": "variables",
+      "label": "變數設為 (詢問的答案)",
+      "opcode": "data_setvariableto"
+    },
+    {
+      "category": "operators",
+      "label": "(A) + (B)",
+      "opcode": "operator_add"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "A"
+    },
+    {
+      "type": "set_var",
+      "param1": "A",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "B"
+    },
+    {
+      "type": "set_var",
+      "param1": "B",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "和",
+      "param2": "{A} + {B}"
+    },
+    {
+      "type": "say_var",
+      "param1": "和"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_add"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：加法積木檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：12 + 25 = 37",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "12",
+          "25"
+        ],
+        "expectedOutputs": [
+          "37"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：-5 + 10 = 5",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "-5",
+          "10"
+        ],
+        "expectedOutputs": [
+          "5"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：0 + 0 = 0",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "0",
+          "0"
+        ],
+        "expectedOutputs": [
+          "0"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

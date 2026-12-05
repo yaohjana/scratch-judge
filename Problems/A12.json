@@ -1,0 +1,149 @@
+{
+  "code": "A12",
+  "title": "【大師殿堂】迴文數鑑定師",
+  "difficulty": "Advanced",
+  "category": "反轉比對演算法",
+  "xpReward": 300,
+  "orderIndex": 72,
+  "isActive": true,
+  "story": "如果一個正整數「正著讀」跟「倒著讀」完全一樣（例如 12321 或 44），我們就稱它為「迴文數」！",
+  "description": "詢問正整數 N，先記住原本的值，接著利用魔鏡反轉術算出反轉後的數字，比較兩者是否相等，說出「迴文數」或「一般數」。",
+  "inputSpec": "輸入 1 個正整數 N。",
+  "outputSpec": "說出「迴文數」或「一般數」。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複直到 ((N) = (0))",
+      "opcode": "control_repeat_until"
+    },
+    {
+      "category": "control",
+      "label": "如果 ((原數) = (反轉)) 那麼...否則",
+      "opcode": "control_if_else"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "N"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "原數",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "反轉",
+      "param2": "0"
+    },
+    {
+      "type": "repeat_until_start",
+      "param1": "{N} = 0"
+    },
+    {
+      "type": "set_var",
+      "param1": "d",
+      "param2": "{N} % 10"
+    },
+    {
+      "type": "set_var",
+      "param1": "反轉",
+      "param2": "{反轉} * 10 + {d}"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "floor({N} / 10)"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{原數} = {反轉}"
+    },
+    {
+      "type": "say",
+      "param1": "迴文數"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say",
+      "param1": "一般數"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat_until",
+      "control_if_else"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 10,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：12321 -> 迴文數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "12321"
+        ],
+        "expectedOutputs": [
+          "迴文數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：1234 -> 一般數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "1234"
+        ],
+        "expectedOutputs": [
+          "一般數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：44 -> 迴文數",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "44"
+        ],
+        "expectedOutputs": [
+          "迴文數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

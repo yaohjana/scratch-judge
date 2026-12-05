@@ -1,0 +1,74 @@
+{
+  "code": "B02",
+  "title": "【新手村】舞台座標尋寶記",
+  "difficulty": "Beginner",
+  "category": "舞台直角坐標系",
+  "xpReward": 60,
+  "orderIndex": 2,
+  "isActive": true,
+  "story": "藏寶圖顯示，傳說中的程式寶石埋在舞台直角坐標系的 (100, 50) 位置！請引導角色準確移動到該座標，並大喊「找到寶藏」。",
+  "description": "當綠旗被點擊時，讓角色移動定位到 X = 100、Y = 50 的座標位置，接著說出「找到寶藏」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "角色最終座標位於 (100, 50)，且說出包含「找到寶藏」的字串。",
+  "hints": [
+    {
+      "category": "events",
+      "label": "當 ⚑ 被點擊",
+      "opcode": "event_whenflagclicked"
+    },
+    {
+      "category": "motion",
+      "label": "定位到 x:(100) y:(50)",
+      "opcode": "motion_gotoxy"
+    },
+    {
+      "category": "looks",
+      "label": "說出 [找到寶藏]",
+      "opcode": "looks_say"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "100",
+      "param2": "50"
+    },
+    {
+      "type": "say",
+      "param1": "找到寶藏"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 3,
+    "testCases": [
+      {
+        "name": "測資 #1：積木結構檢查",
+        "weight": 30,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：舞台座標定位檢查 (100, 50)",
+        "weight": 70,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "找到寶藏"
+        ],
+        "expectedX": 100,
+        "expectedY": 50,
+        "tolerance": 2,
+        "failureHint": "請檢查 X 是否為 100、Y 是否為 50，且說出「找到寶藏」。"
+      }
+    ]
+  }
+}

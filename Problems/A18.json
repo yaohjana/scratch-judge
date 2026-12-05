@@ -1,0 +1,187 @@
+{
+  "code": "A18",
+  "title": "【大師殿堂】第二高分銀牌得主",
+  "difficulty": "Advanced",
+  "category": "雙極值追蹤演算法",
+  "xpReward": 330,
+  "orderIndex": 78,
+  "isActive": true,
+  "story": "五位選手參加比賽（分數互不相同），冠軍拿金牌，那誰拿到「銀牌（第二高分）」呢？試著只用一個迴圈與兩個變數同時追蹤第一名與第二名！",
+  "description": "依序輸入 5 個互不相等的整數，找出並說出其中「第二大」的數值。",
+  "inputSpec": "依序輸入 5 個不重複整數。",
+  "outputSpec": "說出第二大的整數。",
+  "hints": [
+    {
+      "category": "variables",
+      "label": "追蹤 [第一] 與 [第二]",
+      "opcode": "data_setvariableto"
+    },
+    {
+      "category": "control",
+      "label": "如果...那麼...否則",
+      "opcode": "control_if_else"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "第1個數"
+    },
+    {
+      "type": "set_var",
+      "param1": "第一",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "第2個數"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{answer} > {第一}"
+    },
+    {
+      "type": "set_var",
+      "param1": "第二",
+      "param2": "{第一}"
+    },
+    {
+      "type": "set_var",
+      "param1": "第一",
+      "param2": "{answer}"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "set_var",
+      "param1": "第二",
+      "param2": "{answer}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "3"
+    },
+    {
+      "type": "ask",
+      "param1": "下一個數"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{answer} > {第一}"
+    },
+    {
+      "type": "set_var",
+      "param1": "第二",
+      "param2": "{第一}"
+    },
+    {
+      "type": "set_var",
+      "param1": "第一",
+      "param2": "{answer}"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "if_start",
+      "param1": "{answer} > {第二}"
+    },
+    {
+      "type": "set_var",
+      "param1": "第二",
+      "param2": "{answer}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "第二"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "control_if_else"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 10,
+    "testCases": [
+      {
+        "name": "測資 #1：雙極值結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：[10,50,30,40,20] -> 40",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10",
+          "50",
+          "30",
+          "40",
+          "20"
+        ],
+        "expectedOutputs": [
+          "40"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：遞減序列 [100,90,80,70,60] -> 90",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "100",
+          "90",
+          "80",
+          "70",
+          "60"
+        ],
+        "expectedOutputs": [
+          "90"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：負數 [-5,-20,-1,-10,-30] -> -5",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "-5",
+          "-20",
+          "-1",
+          "-10",
+          "-30"
+        ],
+        "expectedOutputs": [
+          "-5"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

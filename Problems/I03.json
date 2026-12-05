@@ -1,0 +1,119 @@
+{
+  "code": "I03",
+  "title": "【勇者試煉】密碼鎖倒數計時器",
+  "difficulty": "Intermediate",
+  "category": "遞減迴圈與序列輸出",
+  "xpReward": 190,
+  "orderIndex": 43,
+  "isActive": true,
+  "story": "太空火箭即將升空！請先詢問倒數起始秒數 N，接著依序說出 N、N-1、...、1，最後大喊「發射！」。",
+  "description": "詢問起始秒數 N，使用迴圈依序說出 N 到 1 的每一個整數，迴圈結束後說出「發射！」。",
+  "inputSpec": "輸入 1 個正整數 N。",
+  "outputSpec": "依序說出 N, N-1, ..., 1，最後說出「發射！」。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (計數) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "looks",
+      "label": "說出 (計數)",
+      "opcode": "looks_say"
+    },
+    {
+      "category": "variables",
+      "label": "變數 [計數] 改變 (-1)",
+      "opcode": "data_changevariableby"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "請輸入起始秒數："
+    },
+    {
+      "type": "set_var",
+      "param1": "計數",
+      "param2": "{answer}"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{計數}"
+    },
+    {
+      "type": "say_var",
+      "param1": "計數"
+    },
+    {
+      "type": "change_var",
+      "param1": "計數",
+      "param2": "-1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say",
+      "param1": "發射！"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "data_changevariableby"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：迴圈結構檢查",
+        "weight": 20,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：倒數 3 秒",
+        "weight": 40,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "3"
+        ],
+        "expectedOutputs": [
+          "3",
+          "2",
+          "1",
+          "發射！"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：倒數 5 秒",
+        "weight": 40,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "5"
+        ],
+        "expectedOutputs": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1",
+          "發射！"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

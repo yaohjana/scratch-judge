@@ -1,0 +1,72 @@
+{
+  "code": "B04",
+  "title": "【新手村】自我介紹小達人",
+  "difficulty": "Beginner",
+  "category": "循序結構 (Sequence)",
+  "xpReward": 50,
+  "orderIndex": 4,
+  "isActive": true,
+  "story": "開學第一天上資訊課，請寫一段照順序執行的程式，讓角色依序說出兩句話來介紹自己！",
+  "description": "當綠旗被點擊時，依序先說出「我是國中生」，再說出「我愛寫程式」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "依序說出「我是國中生」→「我愛寫程式」。",
+  "hints": [
+    {
+      "category": "events",
+      "label": "當 ⚑ 被點擊",
+      "opcode": "event_whenflagclicked"
+    },
+    {
+      "category": "looks",
+      "label": "說出 [我是國中生]",
+      "opcode": "looks_say"
+    },
+    {
+      "category": "looks",
+      "label": "說出 [我愛寫程式]",
+      "opcode": "looks_say"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "say",
+      "param1": "我是國中生"
+    },
+    {
+      "type": "say",
+      "param1": "我愛寫程式"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 3,
+    "testCases": [
+      {
+        "name": "測資 #1：循序積木檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：依序對話檢查",
+        "weight": 60,
+        "checkType": "ExecutionSayExact",
+        "inputs": [],
+        "expectedOutputs": [
+          "我是國中生",
+          "我愛寫程式"
+        ],
+        "tolerance": 2,
+        "failureHint": "要注意順序是先「我是國中生」，再「我愛寫程式」。"
+      }
+    ]
+  }
+}

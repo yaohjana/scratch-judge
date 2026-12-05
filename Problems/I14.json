@@ -1,0 +1,141 @@
+{
+  "code": "I14",
+  "title": "【勇者試煉】三角形構成審判",
+  "difficulty": "Intermediate",
+  "category": "幾何不等式與邏輯且",
+  "xpReward": 195,
+  "orderIndex": 54,
+  "isActive": true,
+  "story": "國二數學重點：任意三條線段 A、B、C 要能拼成三角形，必須滿足「任意兩邊之和大於第三邊」（A+B>C 且 B+C>A 且 A+C>B）！",
+  "description": "依序詢問三邊長 A、B、C，若能構成三角形說出「可以構成」，否則說出「無法構成」。",
+  "inputSpec": "依序輸入 3 個正數。",
+  "outputSpec": "說出「可以構成」或「無法構成」。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "(A+B > C) 且 (B+C > A) 且 (A+C > B)",
+      "opcode": "operator_and"
+    },
+    {
+      "category": "control",
+      "label": "如果...那麼...否則",
+      "opcode": "control_if_else"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "A"
+    },
+    {
+      "type": "set_var",
+      "param1": "A",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "B"
+    },
+    {
+      "type": "set_var",
+      "param1": "B",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "C"
+    },
+    {
+      "type": "set_var",
+      "param1": "C",
+      "param2": "{answer}"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "({A} + {B} > {C}) && ({B} + {C} > {A}) && ({A} + {C} > {B})"
+    },
+    {
+      "type": "say",
+      "param1": "可以構成"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say",
+      "param1": "無法構成"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_and",
+      "control_if_else"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：邏輯與結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：[3,4,5] -> 可以構成",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "3",
+          "4",
+          "5"
+        ],
+        "expectedOutputs": [
+          "可以構成"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：[1,2,3] -> 無法構成",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "1",
+          "2",
+          "3"
+        ],
+        "expectedOutputs": [
+          "無法構成"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：[5,5,8] -> 可以構成",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "5",
+          "5",
+          "8"
+        ],
+        "expectedOutputs": [
+          "可以構成"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

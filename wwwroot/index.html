@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大橋國中Scratch英雄傳 — 國中 Scratch 自動評測平台</title>
+  <link rel="stylesheet" href="/css/style.css?v=20261205a" />
+</head>
+<body>
+  <div id="setup-remote-banner" class="setup-banner hidden"></div>
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand" onclick="navigateTo('quests')">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="34" r="22" fill="#FFF" />
+            <polygon points="14,20 18,4 28,15" fill="#FFF" />
+            <polygon points="50,20 46,4 36,15" fill="#FFF" />
+            <circle cx="24" cy="31" r="3.5" fill="#1E293B" />
+            <circle cx="40" cy="31" r="3.5" fill="#1E293B" />
+            <path d="M25 41 Q32 47 39 41" stroke="#FF8C1A" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title" id="nav-brand-title">大橋國中Scratch英雄傳</span>
+          <span class="brand-sub">國中資訊課 Scratch 自動評測系統</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="nav-links">
+        <button class="nav-btn active" data-view="quests" onclick="navigateTo('quests')">🗺️ 闖關地圖</button>
+        <button class="nav-btn" data-view="achievements" onclick="navigateTo('achievements')">🎖️ 成就殿堂</button>
+        <button class="nav-btn" data-view="status" onclick="navigateTo('status')">⚡ 即時評測</button>
+        <button class="nav-btn" data-view="leaderboard" onclick="navigateTo('leaderboard')">🏆 英雄榜</button>
+        <button class="nav-btn hidden" id="nav-teacher" data-view="teacher" onclick="navigateTo('teacher')">👩‍🏫 教師管理</button>
+        <button class="nav-btn hidden" id="nav-admin" data-view="admin" onclick="navigateTo('admin')">🛡️ 管理員中心</button>
+      </nav>
+
+      <div class="audio-ctrl-bar" id="audio-ctrl-bar">
+        <button class="audio-pill-btn active" id="btn-bgm-toggle" onclick="ScratchAudio?.toggleBgm()" title="切換背景配樂">
+          <span class="eq-bars" id="bgm-eq-bars"><i></i><i></i><i></i></span>
+          <span id="bgm-track-label">🎻 晨曦森林交響詩</span>
+        </button>
+        <button class="audio-pill-btn active" id="btn-sfx-toggle" onclick="ScratchAudio?.toggleSfx()" title="切換互動音效">
+          🔊 音效
+        </button>
+      </div>
+
+      <div class="user-area" id="user-area">
+        <button class="btn btn-orange btn-sm" onclick="openLoginModal()">登入系統</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: QUEST MAP ==================== -->
+    <section id="view-quests" class="is-map-mode">
+      <div class="map-top-anchor">
+        <!-- Compact Top Control Strip -->
+        <div class="map-toolbar">
+          <div class="view-mode-switch">
+            <button class="btn btn-sm hero-card-trigger" id="btn-toggle-hero-card" onclick="toggleHeroCardPopup(event)" title="展開或收合勇者狀態與成就摘要卡片">
+              📊 勇者<span class="toolbar-long">資訊卡</span> <span class="hero-chip-mini" id="top-hero-mini-summary">0/80 AC · 0 XP</span> <span id="hero-card-caret">▾</span>
+            </button>
+            <button id="btn-mode-worldmap" class="btn btn-primary btn-sm" onclick="setQuestViewMode('map')">🗺️ 3D<span class="toolbar-long">世界</span>地圖</button>
+            <button id="btn-mode-cardgrid" class="btn btn-ghost btn-sm" onclick="setQuestViewMode('grid')">📋 題庫<span class="toolbar-long">列表</span> (80)</button>
+            <button class="btn btn-orange btn-sm" onclick="quickStartNextProblem()" title="直接前往下一道尚未通過的關卡">🚀 下一關</button>
+          </div>
+
+          <div class="world-zone-bar" id="world-zone-bar">
+            <button class="zone-pill-btn zone-0 active" data-zone="0" onclick="panToWorldZone(0)" title="🌿 晨曦精靈森域">🌿 <span class="toolbar-long">晨曦精靈</span>森域 <span class="zone-prog" id="zone-prog-0">0/20</span></button>
+            <button class="zone-pill-btn zone-1" data-zone="1" onclick="panToWorldZone(1)" title="💎 琉璃星砂群島">💎 <span class="toolbar-long">琉璃星砂</span>群島 <span class="zone-prog" id="zone-prog-1">0/20</span></button>
+            <button class="zone-pill-btn zone-2" data-zone="2" onclick="panToWorldZone(2)" title="⚙️ 赤焰機巧城塞">⚙️ <span class="toolbar-long">赤焰機巧</span>城塞 <span class="zone-prog" id="zone-prog-2">0/20</span></button>
+            <button class="zone-pill-btn zone-3" data-zone="3" onclick="panToWorldZone(3)" title="🌌 蒼穹星界聖域">🌌 <span class="toolbar-long">蒼穹星界</span>聖域 <span class="zone-prog" id="zone-prog-3">0/20</span></button>
+            <button class="btn btn-ghost btn-sm" onclick="centerMapOnHero()" title="視角移回主角位置">🧭 <span class="toolbar-long">定位</span>主角</button>
+            <button class="btn btn-ghost btn-sm" id="btn-map-zoom" onclick="toggleMapOverviewZoom()" title="切換 3D 大陸全覽">🔭 大陸全覽</button>
+            <button type="button" class="info-i-btn" onclick="document.getElementById('judge-guide-modal').classList.remove('hidden')" title="評測系統說明" aria-label="評測系統說明">i</button>
+          </div>
+        </div>
+
+        <!-- Floating Popup Card: Hero Status & Achievements -->
+        <div class="hero-banner hero-popup-card hidden" id="hero-banner-card">
+          <button class="hero-popup-close" onclick="toggleHeroCardPopup(false)" title="收合勇者資訊卡">✕ 收合資訊卡</button>
+          <div>
+            <h1 id="hero-greeting">勇者，準備好挑戰 Scratch 關卡了嗎？</h1>
+            <p id="hero-sub">從「入門新手村」到「高階大師殿堂」，上傳 .sb3 檔案或使用線上積木工作坊，系統會自動檢查程式與執行結果。</p>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="quickStartNextProblem()">🚀 開始下一關挑戰</button>
+              <button class="btn btn-ghost" style="background:rgba(255,255,255,0.92);" onclick="openLoginModal()" id="hero-login-btn">🔑 切換 / 登入帳號</button>
+            </div>
+            <div id="hero-mastery-honor" class="hero-mastery-honor"></div>
+            <div class="hero-achievements" id="hero-achievements" aria-label="勇者成就徽章"></div>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat-box">
+              <div class="hero-stat-val" id="stat-my-solved">0 / 80</div>
+              <div class="hero-stat-lbl">我的通關數 (AC)</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-val" id="stat-my-xp">0 XP</div>
+              <div class="hero-stat-lbl" id="stat-my-rank">Lv.1 積木見習生</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-val" id="stat-total-subs">0</div>
+              <div class="hero-stat-lbl">全校累積評測次數</div>
+            </div>
+            <div class="hero-stat-box">
+              <div class="hero-stat-val" id="stat-ac-rate">0%</div>
+              <div class="hero-stat-lbl">全校平均通過率</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Three.js 3D Adventure Continent Map -->
+      <div id="world-map-wrapper" class="world-map-wrapper">
+        <div id="world-map-viewport" class="world-map-viewport">
+          <div id="world-3d-container" class="world-3d-container"></div>
+          <div id="world-map-nodes" class="world-3d-overlay"></div>
+          <div id="monster-speech-bubble" class="monster-speech-bubble hidden"></div>
+          <div id="citadel-dungeon" class="citadel-dungeon hidden">
+            <div class="citadel-wall"></div>
+            <div class="citadel-floor"></div>
+            <div class="citadel-arch"></div>
+            <div class="citadel-torch citadel-torch-left"></div>
+            <div class="citadel-torch citadel-torch-right"></div>
+            <div class="citadel-head">
+              <button class="btn btn-ghost btn-sm" type="button" onclick="leaveCitadelDungeon()">← 回到城外</button>
+              <div>
+                <h2>赤焰機巧堡・傳令密室</h2>
+                <p id="citadel-progress">六扇門由左到右連成一條路。</p>
+              </div>
+            </div>
+            <div class="citadel-path" id="citadel-path"></div>
+            <p class="citadel-note">實心是通過，半實心是挑戰過還沒過，空心是還沒進去。點一扇門就開始這一關。</p>
+          </div>
+
+          <div class="cam-3d-controls" id="cam-3d-controls" aria-label="3D 視角控制">
+            <button class="cam-pill-btn cam-collapsible" onclick="ScratchWorld3D?.orbitBy(-0.28, 0)" title="向左旋轉視角">⟲ 左轉</button>
+            <button class="cam-pill-btn cam-collapsible" onclick="ScratchWorld3D?.orbitBy(0.28, 0)" title="向右旋轉視角">⟳ 右轉</button>
+            <button class="cam-pill-btn cam-collapsible" onclick="ScratchWorld3D?.orbitBy(0, -0.18)" title="俯視角度">📐 俯視</button>
+            <button class="cam-pill-btn cam-collapsible" onclick="ScratchWorld3D?.orbitBy(0, 0.18)" title="平視角度">🌄 平視</button>
+            <button class="cam-pill-btn cam-collapsible" onclick="ScratchWorld3D?.zoomBy(-6)" title="拉近鏡頭">➕ 放大</button>
+            <button class="cam-pill-btn cam-collapsible" onclick="ScratchWorld3D?.zoomBy(6)" title="拉遠鏡頭">➖ 縮小</button>
+            <button class="cam-pill-btn cam-collapsible" onclick="ScratchWorld3D?.resetAngle()" title="重設預設視角">🎯 重設視角</button>
+            <button class="cam-pill-btn cam-toggle-btn" id="btn-toggle-cam-ctrls" onclick="toggleCamControls()" title="展開或收合視角按鈕">🎥 視角 ▾</button>
+          </div>
+
+          <div class="cam-3d-hint collapsed" id="cam-hint-pill" onclick="toggleCamHintPill()" title="點擊展開或收合操作說明">
+            <span class="hint-short">💡 操作說明 <span id="cam-hint-caret">▸</span></span>
+            <span class="hint-full-text">🖱️ 左鍵拖曳平移 ｜ 右鍵或 Shift+拖曳旋轉 ｜ 滾輪縮放 ｜ 點擊沿途 3D 怪物與寶箱可觸發互動彩蛋！ ✕</span>
+          </div>
+
+          <!-- Bottom-Left Floating Mini-Map Radar Dock -->
+          <div class="minimap-floating-dock" id="minimap-floating-dock">
+            <div class="dock-mini-header">
+              <button class="dock-mini-btn" id="btn-toggle-minimap" onclick="toggleMinimapDock()" title="縮小或展開大陸雷達">🧭 大陸雷達 ▾</button>
+            </div>
+            <div class="world-minimap" id="world-minimap" title="點擊大陸雷達任意位置即可飛往該區域">
+              <div class="minimap-zones">
+                <span class="mm-z mm-z0">🌿 森域</span>
+                <span class="mm-z mm-z1">💎 群島</span>
+                <span class="mm-z mm-z2">⚙️ 城塞</span>
+                <span class="mm-z mm-z3">🌌 聖域</span>
+              </div>
+              <div class="minimap-dots" id="minimap-dots"></div>
+              <div class="minimap-viewport-box" id="minimap-viewport-box"></div>
+            </div>
+          </div>
+
+          <!-- Bottom-Right Floating Stage HUD Popup Card -->
+          <div class="map-stage-hud" id="map-stage-hud">
+            <div class="hud-left">
+              <div class="hud-badges">
+                <span class="prob-code" id="hud-code">B01</span>
+                <span class="diff-badge diff-Beginner" id="hud-zone-badge">🌿 晨曦精靈森域</span>
+                <span class="xp-pill" id="hud-xp">+50 XP</span>
+                <span class="status-tag status-none" id="hud-status">未挑戰</span>
+              </div>
+              <h3 class="hud-title" id="hud-title">【新手村】貓咪開口打招呼</h3>
+              <div class="hud-desc" id="hud-desc">💡 點擊 3D 關卡底座或標籤引導「星語貓」飛躍移動，再次點擊或按 Enter 進入試煉！</div>
+            </div>
+            <div class="hud-actions">
+              <button class="btn btn-ghost btn-sm hud-nav-btn" onclick="moveHeroByDelta(-1)" title="上一關 (←)">◀</button>
+              <button class="btn btn-ghost btn-sm hud-nav-btn" onclick="moveHeroByDelta(1)" title="下一關 (→)">▶</button>
+              <button class="btn btn-orange btn-sm" id="hud-enter-btn" onclick="enterSelectedMapStage()">🎮 挑戰此關</button>
+              <button class="hud-min-btn" id="btn-toggle-stage-hud" onclick="toggleStageHudMinimize()" title="縮小或展開關卡資訊卡">🗕 縮小</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- List / Card Grid Mode (80 Problems) -->
+      <div id="quest-list-wrapper" class="hidden">
+        <div class="filter-bar">
+          <div class="tier-tabs" id="tier-tabs">
+            <button class="tier-tab active" data-tier="" onclick="setTierFilter('')">全部關卡 (80)</button>
+            <button class="tier-tab" data-tier="Beginner" onclick="setTierFilter('Beginner')">🌱 入門 (20)</button>
+            <button class="tier-tab" data-tier="Basic" onclick="setTierFilter('Basic')">⚔️ 基礎 (20)</button>
+            <button class="tier-tab" data-tier="Intermediate" onclick="setTierFilter('Intermediate')">🔥 進階 (20)</button>
+            <button class="tier-tab" data-tier="Advanced" onclick="setTierFilter('Advanced')">👑 高階 (20)</button>
+          </div>
+          <div class="search-controls">
+            <select class="select" id="quest-status-filter" onchange="renderProblemGrid()">
+              <option value="">全部狀態</option>
+              <option value="AC">✅ 已通過 (AC)</option>
+              <option value="TODO">🎯 尚未通過</option>
+            </select>
+            <input class="input" id="quest-search" placeholder="搜尋題號、標題或分類..." oninput="renderProblemGrid()" />
+          </div>
+        </div>
+
+        <div class="problem-grid" id="problem-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PROBLEM JUDGE ARENA ==================== -->
+    <section id="view-arena" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+        <button class="btn btn-ghost btn-sm" id="arena-back-btn" onclick="navigateTo('quests')">← 返回闖關地圖</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <label style="font-weight:700;font-size:0.86rem;">快速切換關卡：</label>
+          <select class="select" id="arena-problem-select" onchange="openProblemById(Number(this.value))"></select>
+        </div>
+      </div>
+
+      <!-- SLG Tactical Character Dialogue Theater -->
+      <div id="slg-stage-theater" class="slg-stage-theater"></div>
+
+      <div class="arena-grid">
+        <!-- Left: Problem Specification -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
+            <div>
+              <span class="prob-code" id="arena-code">B01</span>
+              <span class="diff-badge" id="arena-diff" style="margin-left:6px;">入門</span>
+              <span class="xp-pill" id="arena-xp" style="margin-left:6px;">+50 XP</span>
+            </div>
+            <span class="status-tag status-none" id="arena-user-status">未挑戰</span>
+          </div>
+
+          <h2 id="arena-title" style="margin:4px 0 10px;font-size:1.38rem;">題目標題</h2>
+
+          <div id="arena-mastery-bar" class="arena-mastery-bar"></div>
+
+          <div class="spec-section">
+            <h4>📖 冒險劇情</h4>
+            <div class="story-box" id="arena-story"></div>
+          </div>
+
+          <div class="spec-section">
+            <h4>🎯 任務要求</h4>
+            <p id="arena-desc" style="margin:0;font-size:0.94rem;"></p>
+          </div>
+
+          <div class="spec-section io-grid">
+            <div class="io-box">
+              <strong>📥 輸入規格</strong>
+              <div id="arena-input" style="margin-top:4px;color:var(--text-muted);"></div>
+            </div>
+            <div class="io-box">
+              <strong>📤 輸出檢核規格</strong>
+              <div id="arena-output" style="margin-top:4px;color:var(--text-muted);"></div>
+            </div>
+          </div>
+
+          <div class="spec-section">
+            <h4>💡 闖關提示</h4>
+            <div id="arena-hints" class="quest-hint-box"></div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--border);">
+            <a class="btn btn-ghost btn-sm" id="arena-download-starter" href="#" target="_blank">📦 下載關卡模板 (.sb3)</a>
+            <a class="btn btn-ghost btn-sm" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">🌐 開啟 Scratch 線上編輯器 ↗</a>
+          </div>
+        </div>
+
+        <!-- Right: Submit & Automatic Judge -->
+        <div class="card">
+          <div class="mode-tabs">
+            <button class="mode-tab active" id="tab-mode-upload" onclick="switchSubmitMode('upload')">📁 上傳 .sb3 檔案評測</button>
+            <button class="mode-tab" id="tab-mode-studio" onclick="switchSubmitMode('studio')">🧱 線上積木快組工作坊</button>
+          </div>
+
+          <!-- Upload Mode -->
+          <div id="panel-upload">
+            <div class="dropzone" id="sb3-dropzone" onclick="document.getElementById('sb3-file-input').click()">
+              <div style="font-size:2.2rem;margin-bottom:6px;">🐱📦</div>
+              <div style="font-weight:800;font-size:1rem;">點擊選擇或拖曳 Scratch 專案檔 (.sb3 / project.json)</div>
+              <div style="color:var(--text-muted);font-size:0.84rem;margin-top:4px;" id="selected-file-label">尚未選擇檔案</div>
+              <input type="file" id="sb3-file-input" accept=".sb3,.json" class="hidden" onchange="onFileSelected(this.files[0])" />
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px;">
+              <span style="font-size:0.82rem;color:var(--text-muted);">💡 支援 MIT Scratch 3.0 匯出的 .sb3 檔案</span>
+              <button class="btn btn-orange" id="btn-submit-file" onclick="submitUploadedFile()">⚡ 送出自動評測</button>
+            </div>
+          </div>
+
+          <!-- Studio Mode -->
+          <div id="panel-studio" class="hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+              <span style="font-size:0.84rem;font-weight:700;color:#4338ca;">加入 Scratch 積木指令：</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <div class="mentor-assist-dropdown align-right">
+                  <button type="button" class="btn btn-sm mentor-assist-btn" id="studio-btn-mentor-assist" onclick="toggleStudioAssistMenu(event)" title="向導師請求協助會降低本關最高得分與 XP">🤝 請導師助攻（得分折減）▾</button>
+                  <div class="mentor-assist-menu hidden" id="studio-assist-menu">
+                    <div class="mentor-assist-note">⚠️ 請導師幫忙會降低本關最高得分與 XP（全靠自己可得 100分 ＋ 125% XP）</div>
+                    <button type="button" class="mentor-assist-item tier-1" id="studio-btn-summon-1" onclick="selectStudioAssistTier(1)">
+                      <span><strong>🗡️ 小打一下</strong>（導師提示開頭）</span>
+                      <span class="assist-cap-pill">上限 85 分 · 85% XP</span>
+                    </button>
+                    <button type="button" class="mentor-assist-item tier-2" id="studio-btn-summon-2" onclick="selectStudioAssistTier(2)">
+                      <span><strong>⚔️ 普通攻擊</strong>（導師排好骨架）</span>
+                      <span class="assist-cap-pill">上限 70 分 · 70% XP</span>
+                    </button>
+                    <button type="button" class="mentor-assist-item tier-3" id="studio-btn-summon-3" onclick="selectStudioAssistTier(3)">
+                      <span><strong>☄️ 大絕招</strong>（導師示範全解）</span>
+                      <span class="assist-cap-pill">上限 50 分 · 40% XP</span>
+                    </button>
+                  </div>
+                </div>
+                <button class="btn btn-ghost btn-sm" onclick="runQuickDemoVerdict('sample_wa')">🧪 測試錯誤範例 (WA)</button>
+                <button class="btn btn-ghost btn-sm" onclick="runQuickDemoVerdict('sample_pe')">🧩 測試結構錯誤 (PE)</button>
+              </div>
+            </div>
+
+            <div class="studio-palette">
+              <button class="palette-btn blk-looks" onclick="addStudioStep('say', '你好，Scratch！')">+ 說出文字</button>
+              <button class="palette-btn blk-looks" onclick="addStudioStep('say_var', '總和')">+ 說出變數</button>
+              <button class="palette-btn blk-looks" onclick="addStudioStep('say_expr', '&quot;歡迎，&quot; ~ {answer}')">+ 說出運算式</button>
+              <button class="palette-btn blk-looks" onclick="addStudioStep('say_answer')">+ 說出答案</button>
+              <button class="palette-btn blk-sensing" onclick="addStudioStep('ask', '請輸入：')">+ 詢問並等待</button>
+              <button class="palette-btn blk-motion" onclick="addStudioStep('goto', '100', '50')">+ 定位 x y</button>
+              <button class="palette-btn blk-motion" onclick="addStudioStep('move', '100')">+ 移動步數</button>
+              <button class="palette-btn blk-motion" onclick="addStudioStep('turn_right', '90')">+ 右轉角度</button>
+              <button class="palette-btn blk-motion" onclick="addStudioStep('turn_left', '90')">+ 左轉角度</button>
+              <button class="palette-btn blk-motion" onclick="addStudioStep('change_x', '10')">+ X 改變</button>
+              <button class="palette-btn blk-motion" onclick="addStudioStep('change_y', '10')">+ Y 改變</button>
+              <button class="palette-btn blk-motion" onclick="addStudioStep('set_x', '0')">+ X 設為</button>
+              <button class="palette-btn blk-motion" onclick="addStudioStep('set_y', '0')">+ Y 設為</button>
+              <button class="palette-btn blk-var" style="background:var(--scratch-var)" onclick="addStudioStep('set_var', '總和', '0')">+ 變數設為</button>
+              <button class="palette-btn blk-var" style="background:var(--scratch-var)" onclick="addStudioStep('change_var', '總和', '1')">+ 變數改變</button>
+              <button class="palette-btn blk-control" onclick="addStudioStep('repeat_start', '4')">+ 重複幾次 {</button>
+              <button class="palette-btn blk-control" onclick="addStudioStep('repeat_until_start', '{i} > {N}')">+ 重複直到 {</button>
+              <button class="palette-btn blk-control" onclick="addStudioStep('if_start', '{answer} > 0')">+ 如果...那麼 {</button>
+              <button class="palette-btn blk-control" onclick="addStudioStep('if_else_start', '{answer} % 2 = 0')">+ 如果...否則 {</button>
+              <button class="palette-btn blk-control" onclick="addStudioStep('else')">} 否則 {</button>
+              <button class="palette-btn blk-control" onclick="addStudioStep('end_block')">} 結束區塊</button>
+            </div>
+
+            <div class="studio-workspace" id="studio-workspace"></div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-ghost btn-sm" onclick="downloadStudioSb3()">💾 匯出為 .sb3 檔</button>
+              <button class="btn btn-green" id="btn-submit-studio" onclick="submitStudioBlocks()">🚀 執行並自動評測</button>
+            </div>
+          </div>
+
+          <!-- Judge Verdict Output -->
+          <div id="arena-verdict-container" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2B: ACHIEVEMENTS HALL ==================== -->
+    <section id="view-achievements" class="hidden">
+      <div class="ach-steam-header" id="ach-header-summary"></div>
+
+      <div class="ach-showcase-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <h3 style="margin:0;color:#fde047;font-size:1.02rem;">🏆 稀有成就展示櫃</h3>
+          <span style="font-size:0.78rem;color:#94a3b8;">優先展示最高稀有度與低擁有率之代表勳章</span>
+        </div>
+        <div id="ach-showcase-shelf"></div>
+      </div>
+
+      <div class="ach-filter-bar">
+        <div class="ach-filter-group">
+          <button class="tier-tab active" data-ach-status="all" onclick="ScratchAchievements?.setStatusFilter('all')">全部 (31)</button>
+          <button class="tier-tab" data-ach-status="unlocked" onclick="ScratchAchievements?.setStatusFilter('unlocked')">✅ 已解鎖</button>
+          <button class="tier-tab" data-ach-status="locked" onclick="ScratchAchievements?.setStatusFilter('locked')">🔒 未解鎖</button>
+        </div>
+        <div class="ach-filter-group">
+          <button class="tier-tab active" data-ach-cat="all" onclick="ScratchAchievements?.setCategoryFilter('all')">全分類</button>
+          <button class="tier-tab" data-ach-cat="milestone" onclick="ScratchAchievements?.setCategoryFilter('milestone')">🗺️ 里程碑</button>
+          <button class="tier-tab" data-ach-cat="region" onclick="ScratchAchievements?.setCategoryFilter('region')">🏰 四大區</button>
+          <button class="tier-tab" data-ach-cat="concept" onclick="ScratchAchievements?.setCategoryFilter('concept')">🧩 觀念</button>
+          <button class="tier-tab" data-ach-cat="boss" onclick="ScratchAchievements?.setCategoryFilter('boss')">⚔️ 首領</button>
+          <button class="tier-tab" data-ach-cat="secret" onclick="ScratchAchievements?.setCategoryFilter('secret')">🎮 彩蛋</button>
+        </div>
+        <input class="input" style="max-width:220px;" id="ach-search-input" placeholder="搜尋成就名稱或條件..." oninput="ScratchAchievements?.setSearchQuery(this.value)" />
+      </div>
+
+      <div class="ach-cards-grid" id="ach-cards-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: LIVE STATUS ==================== -->
+    <section id="view-status" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;">⚡ 即時評測狀態牆</h2>
+            <span style="font-size:0.85rem;color:var(--text-muted);">即時檢視所有同學的 Scratch 提交紀錄與自動評測結果</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select class="select" id="status-class-filter" onchange="loadSubmissionsView()">
+              <option value="">全部班級</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="loadSubmissionsView()">🔄 重新整理</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#ID</th>
+                <th>學生</th>
+                <th>班級</th>
+                <th>挑戰關卡</th>
+                <th>評測結果</th>
+                <th>分數</th>
+                <th>積木數</th>
+                <th>耗時</th>
+                <th>提交時間</th>
+                <th>詳情</th>
+              </tr>
+            </thead>
+            <tbody id="status-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: LEADERBOARD ==================== -->
+    <section id="view-leaderboard" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0;">🏆 勇者破關英雄榜</h2>
+            <span style="font-size:0.85rem;color:var(--text-muted);">依照過關數 (AC) 與累積經驗值 (XP) 排名</span>
+          </div>
+          <select class="select" id="lb-class-filter" onchange="loadLeaderboardView()">
+            <option value="">全校排名</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>名次</th>
+                <th>姓名 / 帳號</th>
+                <th>班級座號</th>
+                <th>稱號等級</th>
+                <th>已破關數 (AC)</th>
+                <th>經驗值 (XP)</th>
+              </tr>
+            </thead>
+            <tbody id="lb-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: TEACHER CONSOLE ==================== -->
+    <section id="view-teacher" class="hidden">
+      <div class="subtabs">
+        <button class="subtab active" data-ttab="batch" onclick="switchTeacherTab('batch')">🏫 整班學生批次建帳</button>
+        <button class="subtab" data-ttab="students" onclick="switchTeacherTab('students')">👨‍🎓 學生帳號管理 (CRUD)</button>
+        <button class="subtab" data-ttab="matrix" onclick="switchTeacherTab('matrix')">📊 卡關看板</button>
+        <button class="subtab" data-ttab="progress" onclick="switchTeacherTab('progress')">🟢 全班進度</button>
+        <button class="subtab hidden" id="tab-problems" data-ttab="problems" onclick="switchTeacherTab('problems')">🧩 題庫與檢核管理</button>
+      </div>
+
+      <!-- Teacher Tab 1: Batch Class Creation -->
+      <div id="ttab-batch" class="card">
+        <h3 style="margin-top:0;">🏫 整班學生帳號批次建立精靈</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem;">資訊課開學或上機考前，教師可透過「座號範圍」或「貼上名單」一鍵產生全班學生帳號，並匯出 CSV 帳號密碼發給學生！</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;" class="arena-grid">
+          <!-- Mode A: Seat Range -->
+          <div style="border:1.5px solid var(--border);border-radius:14px;padding:16px;">
+            <h4 style="margin-top:0;">方式一：依座號範圍自動產生整班帳號</h4>
+            <div class="form-group">
+              <label>班級</label>
+              <div style="display:flex;gap:8px;">
+                <select class="select" id="batch-class"></select>
+                <button class="btn btn-ghost btn-sm" type="button" onclick="openClassModal()">建立班級</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>帳號前綴（例：s702 → 會產生 s70201, s70202...）</label>
+              <input class="input" id="batch-prefix" value="s702" />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="form-group">
+                <label>起始座號</label>
+                <input class="input" type="number" id="batch-start" value="1" min="1" max="99" />
+              </div>
+              <div class="form-group">
+                <label>結束座號</label>
+                <input class="input" type="number" id="batch-end" value="30" min="1" max="99" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>全班初始密碼（至少 8 碼）</label>
+              <input class="input" type="password" id="batch-initial-password" placeholder="至少 8 個字元" autocomplete="new-password" />
+            </div>
+            <button class="btn btn-primary" onclick="submitBatchRange()">✨ 一鍵建立整班帳號</button>
+          </div>
+
+          <!-- Mode B: CSV / Text Paste -->
+          <div style="border:1.5px solid var(--border);border-radius:14px;padding:16px;">
+            <h4 style="margin-top:0;">方式二：貼上學生名單匯入</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="form-group">
+                <label>班級</label>
+                <select class="select" id="csv-class"></select>
+              </div>
+              <div class="form-group">
+                <label>帳號前綴（若名單未指定帳號）</label>
+                <input class="input" id="csv-prefix" value="s703" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>全班初始密碼（至少 8 碼）</label>
+              <input class="input" type="password" id="csv-initial-password" placeholder="至少 8 個字元" autocomplete="new-password" />
+            </div>
+            <div class="form-group">
+              <label>貼上名單（每行一位，格式：<code>座號,姓名</code> 或 <code>座號,姓名,帳號</code>）</label>
+              <textarea class="textarea" id="csv-lines" rows="6" placeholder="1,陳大文&#10;2,林小玉&#10;3,張志豪,s70303"></textarea>
+            </div>
+            <button class="btn btn-green" onclick="submitBatchCsv()">📥 解析並匯入全班名單</button>
+          </div>
+        </div>
+
+        <div id="batch-result-area" class="hidden" style="margin-top:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <h4 style="margin:0;" id="batch-result-title">建帳結果</h4>
+            <button class="btn btn-orange btn-sm" onclick="downloadCreatedCsv()">📄 下載 CSV 帳密表</button>
+          </div>
+          <div class="table-wrap" style="max-height:260px;">
+            <table>
+              <thead><tr><th>座號</th><th>班級</th><th>姓名</th><th>登入帳號</th><th>初始密碼</th></tr></thead>
+              <tbody id="batch-result-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher Tab 2: Student CRUD -->
+      <div id="ttab-students" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select class="select" id="tm-class-filter" onchange="loadTeacherStudents()">
+              <option value="">全部班級</option>
+            </select>
+            <input class="input" id="tm-search" placeholder="搜尋姓名或帳號..." oninput="loadTeacherStudents()" />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-danger btn-sm" onclick="batchDeleteSelectedStudents()">🗑️ 刪除選取學生</button>
+            <button class="btn btn-primary btn-sm" onclick="openUserModal('Student')">+ 新增單一學生</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="tm-select-all" onchange="toggleSelectAllStudents(this.checked)" /></th>
+                <th>帳號</th>
+                <th>姓名</th>
+                <th>班級</th>
+                <th>座號</th>
+                <th>破關數 / XP</th>
+                <th>狀態</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="tm-student-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Teacher Tab 3: Class Progress Matrix -->
+      <div id="ttab-matrix" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;">📊 班級卡關看板</h3>
+          <div style="display:flex;gap:8px;">
+            <select class="select" id="matrix-class-filter" onchange="loadClassMatrix()">
+              <option value="">全部班級</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" onclick="loadClassMatrix()">🔄 更新</button>
+          </div>
+        </div>
+        <div id="matrix-insight"></div>
+        <h4 style="margin:4px 0 8px;">每人進度</h4>
+        <div class="table-wrap" id="matrix-table-wrap"></div>
+      </div>
+
+      <div id="ttab-progress" class="card hidden">
+        <div class="progress-toolbar">
+          <div>
+            <h3 style="margin:0;">🟢 全班進度</h3>
+            <p class="stuck-note">每一位學生一列。圓圈由左到右是關卡順序，圓圈之間以線條相連。</p>
+          </div>
+          <div class="progress-tools">
+            <select class="select" id="progress-class-filter" onchange="loadClassProgress(true)">
+              <option value="">全部班級</option>
+            </select>
+            <label class="progress-page-size">每頁
+              <select class="select" id="progress-page-size" onchange="setProgressPageSize(this.value)">
+                <option value="10">10</option>
+                <option value="20" selected>20</option>
+                <option value="30">30</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+              人
+            </label>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="loadClassProgress(false)">🔄 更新</button>
+          </div>
+        </div>
+        <div class="progress-legend" aria-hidden="true">
+          <span><i class="prog-dot ac"></i>通過</span>
+          <span><i class="prog-dot try"></i>有挑戰、尚未通過</span>
+          <span><i class="prog-dot none"></i>尚未挑戰</span>
+        </div>
+        <div id="progress-summary" class="stuck-note"></div>
+        <div class="progress-scroll" id="progress-board"></div>
+        <div class="progress-pager" id="progress-pager"></div>
+      </div>
+
+      <!-- Teacher Tab 4: Problem Management -->
+      <div id="ttab-problems" class="card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h3 style="margin:0;">🧩 題庫與自動評測規則管理</h3>
+          <button class="btn btn-primary btn-sm" onclick="openProblemModal()">+ 新增自訂關卡</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>代號</th><th>標題</th><th>難度</th><th>分類</th><th>XP</th><th>通過/提交</th><th>操作</th></tr>
+            </thead>
+            <tbody id="tm-problem-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: ADMIN CONSOLE ==================== -->
+    <section id="view-admin" class="hidden">
+      <div class="card" style="margin-bottom:18px;border:2px solid #bfdbfe;background:linear-gradient(135deg,#f8fbff 0%,#ffffff 100%);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0;">⚙️ 系統網站名稱與連線 Port 設定</h3>
+            <span style="font-size:0.84rem;color:var(--text-muted);">管理員可自訂網站顯示名稱與伺服器監聽 Port（名稱儲存後立即生效；變更 Port 將於下次重新啟動伺服器後啟用）</span>
+          </div>
+          <span class="status-tag status-ac" id="admin-port-status">目前監聽 Port：8080</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>網站名稱 (Site Name)</label>
+            <input class="input" id="admin-site-name" placeholder="例如：大橋國中Scratch英雄傳" value="大橋國中Scratch英雄傳" maxlength="80" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>連線 Port (1–65535)</label>
+            <input class="input" type="number" id="admin-server-port" min="1" max="65535" value="8080" />
+          </div>
+          <button class="btn btn-primary" id="btn-save-settings" onclick="saveSystemSettings()" style="height:40px;">💾 儲存系統設定</button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:0.82rem;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span style="color:var(--text-muted);font-weight:700;">常用 Port 快選：</span>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setQuickPort(8080)">8080 (預設)</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setQuickPort(80)">80 (標準 HTTP)</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setQuickPort(3000)">3000</button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="setQuickPort(5000)">5000</button>
+          </div>
+          <div id="admin-lan-urls" style="color:#1e40af;font-weight:700;">區網連線網址載入中...</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;">🛡️ 系統管理員中心 — 教師與帳號總管</h2>
+            <span style="font-size:0.86rem;color:var(--text-muted);">管理員可新增、修改、刪除教師帳號與所有學生帳號，並維護系統總覽。</span>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost" onclick="openClassModal()">+ 建立班級</button>
+            <button class="btn btn-primary" onclick="openUserModal('Teacher')">+ 新增教師帳號</button>
+            <button class="btn btn-orange" onclick="openUserModal('Student')">+ 新增學生帳號</button>
+          </div>
+        </div>
+
+        <h4 style="margin:8px 0;">班級清單</h4>
+        <div class="table-wrap" style="margin-bottom:18px;">
+          <table>
+            <thead>
+              <tr><th>班級</th><th>學生人數</th><th>負責教師</th><th>操作</th></tr>
+            </thead>
+            <tbody id="admin-class-body"></tbody>
+          </table>
+        </div>
+
+        <h4 style="margin:8px 0;">👩‍🏫 教師帳號列表</h4>
+        <div class="table-wrap" style="margin-bottom:20px;">
+          <table>
+            <thead>
+              <tr><th>帳號</th><th>教師姓名</th><th>負責班級</th><th>學生人數</th><th>狀態</th><th>操作</th></tr>
+            </thead>
+            <tbody id="admin-teacher-body"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+          <h4 style="margin:0;">👨‍🎓 學生帳號快速總覽（亦可至「教師管理」進行整班批次建帳）</h4>
+          <button class="btn btn-ghost btn-sm" onclick="navigateTo('teacher')">前往整班建帳與進度矩陣 →</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>帳號</th><th>姓名</th><th>班級</th><th>座號</th><th>XP / AC</th><th>狀態</th><th>操作</th></tr>
+            </thead>
+            <tbody id="admin-student-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Login Modal -->
+  <div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="login-modal-title">🔑 登入 大橋國中Scratch英雄傳</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('login-modal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>帳號</label>
+        <input class="input" id="login-username" placeholder="輸入帳號" />
+      </div>
+      <div class="form-group">
+        <label>密碼</label>
+        <input class="input" type="password" id="login-password" placeholder="輸入密碼" onkeydown="if(event.key==='Enter')submitLogin()" />
+      </div>
+      <div id="login-error" style="color:var(--wa);font-size:0.85rem;font-weight:700;margin-bottom:10px;"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="submitLogin()">立即登入</button>
+    </div>
+  </div>
+
+  <div id="password-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>變更密碼</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('password-modal')">✕</button>
+      </div>
+      <p class="setup-note">請輸入目前密碼，再設定一組至少 8 碼的新密碼。</p>
+      <div class="form-group">
+        <label>目前密碼</label>
+        <input class="input" type="password" id="pw-current" autocomplete="current-password" />
+      </div>
+      <div class="form-group">
+        <label>新密碼</label>
+        <input class="input" type="password" id="pw-new" placeholder="至少 8 個字元" autocomplete="new-password" />
+      </div>
+      <div class="form-group">
+        <label>再輸入一次新密碼</label>
+        <input class="input" type="password" id="pw-new2" placeholder="再輸入一次" autocomplete="new-password" onkeydown="if(event.key==='Enter')submitChangePassword()" />
+      </div>
+      <div id="pw-error" style="color:var(--wa);font-size:0.85rem;font-weight:700;margin-bottom:10px;"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="submitChangePassword()">儲存新密碼</button>
+    </div>
+  </div>
+
+  <div id="class-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="class-modal-title">建立班級</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('class-modal')">✕</button>
+      </div>
+      <input type="hidden" id="class-old-name" />
+      <p class="setup-note" id="class-modal-note">新班級會立刻由你管理。已經存在的班級要由管理員指派。</p>
+      <div class="form-group">
+        <label>班級名稱</label>
+        <input class="input" id="class-name" placeholder="例如 702班" onkeydown="if(event.key==='Enter')saveClassModal()" />
+      </div>
+      <div id="class-error" style="color:var(--wa);font-size:0.85rem;font-weight:700;margin-bottom:10px;"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="saveClassModal()">儲存</button>
+    </div>
+  </div>
+
+  <div id="judge-guide-modal" class="modal-backdrop hidden" onclick="if (event.target === this) closeModal('judge-guide-modal')">
+    <div class="modal-box wide judge-guide" role="dialog" aria-labelledby="judge-guide-title">
+      <div class="judge-guide-hero">
+        <div>
+          <p class="judge-guide-kicker">系統說明</p>
+          <h3 id="judge-guide-title">這套評測怎麼看 Scratch 作品</h3>
+          <p>80 關分成森域、群島、城塞、聖域。作品只要能被這套評測讀懂，就會給出通過、答案、結構或逾時的結果。</p>
+        </div>
+        <button class="btn btn-ghost btn-sm judge-guide-close" type="button" onclick="closeModal('judge-guide-modal')" aria-label="關閉說明">✕</button>
+      </div>
+
+      <section class="judge-guide-block">
+        <h4>評測怎麼跑</h4>
+        <ol class="judge-guide-steps">
+          <li><span>1</span><div><strong>交出作品</strong><p>上傳 Scratch 3 的 .sb3，或在線上積木快組工作坊排好後直接送出。</p></div></li>
+          <li><span>2</span><div><strong>從綠旗開始</strong><p>只跑有接在綠旗後面的腳本。角色依序各跑完自己的腳本，不是畫面上同時進行。</p></div></li>
+          <li><span>3</span><div><strong>比對結果</strong><p>看角色說了什麼、停在哪裡、變數和清單最後的內容，以及題目指定的積木有沒有接上。</p></div></li>
+        </ol>
+      </section>
+
+      <div class="judge-guide-split">
+        <section class="judge-guide-card can">
+          <h4>會檢查的內容</h4>
+          <ul>
+            <li>說出的文字，包含順序與內容</li>
+            <li>角色最後的座標和方向</li>
+            <li>變數、清單的數值</li>
+            <li>指定積木是否接在綠旗程式裡</li>
+          </ul>
+        </section>
+        <section class="judge-guide-card limit">
+          <h4>不做成題目的功能</h4>
+          <ul>
+            <li>多個角色互相廣播</li>
+            <li>分身</li>
+            <li>切換背景、切換造型</li>
+            <li>顯示、隱藏角色</li>
+          </ul>
+          <p>這些在 Scratch 裡看得到，評測程式模擬不到，所以主線 80 關不考。</p>
+        </section>
+      </div>
+
+      <section class="judge-guide-block">
+        <h4>五種結果</h4>
+        <div class="judge-guide-verdicts">
+          <div><b class="vb-ac">AC</b><span>通過。結果與積木都符合。</span></div>
+          <div><b class="vb-wa">WA</b><span>答案不對。程式有跑，但文字、座標或變數不符。</span></div>
+          <div><b class="vb-pe">PE</b><span>積木結構不符。缺了題目要求的積木，或積木沒有接到綠旗。</span></div>
+          <div><b class="vb-tle">TLE</b><span>跑太久。重複次數或停止條件需要再看一次。</span></div>
+          <div><b class="vb-re">RE</b><span>檔案打不開。請確認是 Scratch 3 匯出的 .sb3。</span></div>
+        </div>
+      </section>
+
+      <section class="judge-guide-block judge-guide-note">
+        <h4>線上積木快組工作坊</h4>
+        <p>工作坊只組一個角色、從一塊綠旗往下接。可以排說出、詢問、移動、變數、重複和如果。沒有新增角色、廣播、分身、換背景或換造型。需要這些效果時，請改在 Scratch 編輯器完成後上傳 .sb3；主線題目仍然只依上面列的項目計分。</p>
+      </section>
+    </div>
+  </div>
+
+  <div id="setup-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>建立管理員帳號</h3>
+      </div>
+      <p class="setup-note">這是這台電腦的第一次設定。請設定只有管理員知道的帳號與密碼。教室裡的其他電腦不能代替建立。</p>
+      <div class="form-group">
+        <label>管理員帳號</label>
+        <input class="input" id="setup-username" placeholder="例如 schooladmin" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label>顯示名稱</label>
+        <input class="input" id="setup-displayname" placeholder="系統管理員" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label>密碼</label>
+        <input class="input" type="password" id="setup-password" placeholder="至少 8 個字元" autocomplete="new-password" />
+      </div>
+      <div class="form-group">
+        <label>再輸入一次密碼</label>
+        <input class="input" type="password" id="setup-password2" placeholder="再輸入一次" autocomplete="new-password" onkeydown="if(event.key==='Enter')submitSetup()" />
+      </div>
+      <div id="setup-error" style="color:var(--wa);font-size:0.85rem;font-weight:700;margin-bottom:10px;"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="submitSetup()">建立並進入</button>
+    </div>
+  </div>
+
+  <!-- Create/Edit User Modal -->
+  <div id="user-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="user-modal-title">新增帳號</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('user-modal')">✕</button>
+      </div>
+      <input type="hidden" id="um-id" />
+      <div class="form-group">
+        <label>帳號 (Username)</label>
+        <input class="input" id="um-username" />
+      </div>
+      <div class="form-group">
+        <label id="um-password-label">密碼（至少 8 碼）</label>
+        <input class="input" type="password" id="um-password" placeholder="新增必填；修改時留白代表不變更" />
+      </div>
+      <div class="form-group">
+        <label>姓名 / 顯示名稱</label>
+        <input class="input" id="um-displayname" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group">
+          <label>角色</label>
+          <select class="select" id="um-role" onchange="syncUserModalFields()">
+            <option value="Student">學生 (Student)</option>
+            <option value="Teacher">教師 (Teacher)</option>
+            <option value="Admin">管理員 (Admin)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <div id="um-class-text-wrap">
+            <label>科別 / 單位</label>
+            <input class="input" id="um-class" placeholder="例如 資訊科" />
+          </div>
+          <div id="um-class-select-wrap" class="hidden">
+            <label>班級</label>
+            <select class="select" id="um-class-select"></select>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group">
+          <label>座號（學生可填）</label>
+          <input class="input" type="number" id="um-seat" />
+        </div>
+        <div class="form-group">
+          <label>帳號狀態</label>
+          <select class="select" id="um-active">
+            <option value="true">啟用中</option>
+            <option value="false">停用</option>
+          </select>
+        </div>
+      </div>
+      <div id="um-teacher-extra" class="hidden">
+        <div class="form-group">
+          <label>可管理的學生人數上限（空白代表不限制）</label>
+          <input class="input" type="number" min="0" id="um-quota" placeholder="不限制" />
+        </div>
+        <div class="form-group">
+          <label>負責的班級（可複選，同一個班可以指派給多位教師）</label>
+          <div id="um-class-checks" class="class-check-grid"></div>
+        </div>
+      </div>
+      <div id="um-error" style="color:var(--wa);font-size:0.84rem;font-weight:700;margin-bottom:8px;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn btn-ghost" onclick="closeModal('user-modal')">取消</button>
+        <button class="btn btn-primary" onclick="saveUserModal()">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create/Edit Problem Modal -->
+  <div id="problem-modal" class="modal-backdrop hidden">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h3 id="prob-modal-title">新增關卡</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('problem-modal')">✕</button>
+      </div>
+      <input type="hidden" id="pm-id" />
+      <div style="display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;">
+        <div class="form-group"><label>題號代號</label><input class="input" id="pm-code" placeholder="C01" /></div>
+        <div class="form-group"><label>題目標題</label><input class="input" id="pm-title" /></div>
+        <div class="form-group">
+          <label>難度分級</label>
+          <select class="select" id="pm-diff">
+            <option value="Beginner">入門</option>
+            <option value="Basic">基礎</option>
+            <option value="Intermediate">進階</option>
+            <option value="Advanced">高階</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+        <div class="form-group"><label>分類主題</label><input class="input" id="pm-cat" value="自訂任務" /></div>
+        <div class="form-group"><label>XP 獎勵</label><input class="input" type="number" id="pm-xp" value="100" /></div>
+        <div class="form-group"><label>排序順序</label><input class="input" type="number" id="pm-order" value="20" /></div>
+      </div>
+      <div class="form-group"><label>冒險劇情</label><textarea class="textarea" id="pm-story" rows="2"></textarea></div>
+      <div class="form-group"><label>任務需求描述</label><textarea class="textarea" id="pm-desc" rows="2"></textarea></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group"><label>輸入規格</label><input class="input" id="pm-input" value="無輸入" /></div>
+        <div class="form-group"><label>輸出規格</label><input class="input" id="pm-output" value="說出指定文字" /></div>
+      </div>
+      <div class="form-group">
+        <label>自動評測規則 JSON (ProblemJudgeSpec)</label>
+        <textarea class="textarea" id="pm-rules" rows="6" style="font-family:Consolas,monospace;font-size:0.8rem;"></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn btn-ghost" onclick="closeModal('problem-modal')">取消</button>
+        <button class="btn btn-primary" onclick="saveProblemModal()">儲存關卡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submission Report Detail Modal -->
+  <div id="report-modal" class="modal-backdrop hidden">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h3 id="rm-title">評測詳細報告</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('report-modal')">✕</button>
+      </div>
+      <div id="rm-body"></div>
+    </div>
+  </div>
+
+  <p class="site-credit">Developed by Dennis.Z · <a href="https://github.com/yaohjana/scratch-judge" target="_blank" rel="noopener">原始碼</a></p>
+  <div id="toast" class="toast hidden"></div>
+  <div id="steam-ach-popup" class="steam-ach-popup hidden"></div>
+
+  <script src="/js/three.min.js"></script>
+  <script src="/js/audio.js?v=20261117ab"></script>
+  <script src="/js/map2dArt.js?v=20261117ab"></script>
+  <script src="/js/world3d.js?v=20261122a"></script>
+  <script src="/js/achievements.js?v=20261117ab"></script>
+  <script src="/js/slgTheater.js?v=20261121a"></script>
+  <script src="/js/app.js?v=20261122b"></script>
+</body>
+</html>

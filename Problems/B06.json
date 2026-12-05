@@ -1,0 +1,75 @@
+{
+  "code": "B06",
+  "title": "【新手村】向東前進一百步",
+  "difficulty": "Beginner",
+  "category": "移動積木與方向",
+  "xpReward": 55,
+  "orderIndex": 6,
+  "isActive": true,
+  "story": "角色預設面向右方（90度，也就是東方）。請從原點 (0, 0) 出發，往前邁進 100 步到達東門！",
+  "description": "當綠旗被點擊時，先定位到 (0, 0)，再移動 100 點，最後說出「抵達東門」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "角色座標來到 (100, 0) 且說出「抵達東門」。",
+  "hints": [
+    {
+      "category": "motion",
+      "label": "定位到 x:(0) y:(0)",
+      "opcode": "motion_gotoxy"
+    },
+    {
+      "category": "motion",
+      "label": "移動 (100) 點",
+      "opcode": "motion_movesteps"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "0",
+      "param2": "0"
+    },
+    {
+      "type": "move",
+      "param1": "100"
+    },
+    {
+      "type": "say",
+      "param1": "抵達東門"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "motion_movesteps"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 4,
+    "testCases": [
+      {
+        "name": "測資 #1：移動積木檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：移動至 (100, 0)",
+        "weight": 60,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "抵達東門"
+        ],
+        "expectedX": 100,
+        "expectedY": 0,
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

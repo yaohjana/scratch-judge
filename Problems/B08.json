@@ -1,0 +1,69 @@
+{
+  "code": "B08",
+  "title": "【新手村】認識第三象限",
+  "difficulty": "Beginner",
+  "category": "負數座標定位",
+  "xpReward": 60,
+  "orderIndex": 8,
+  "isActive": true,
+  "story": "舞台左下方是「第三象限」，那裡的 X 與 Y 座標都是負數。請小心別迷路，前往座標 (-120, -90)！",
+  "description": "當綠旗被點擊時，讓角色定位到 (-120, -90) 並說出「第三象限」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "角色位於 (-120, -90) 且說出「第三象限」。",
+  "hints": [
+    {
+      "category": "motion",
+      "label": "定位到 x:(-120) y:(-90)",
+      "opcode": "motion_gotoxy"
+    },
+    {
+      "category": "looks",
+      "label": "說出 [第三象限]",
+      "opcode": "looks_say"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "-120",
+      "param2": "-90"
+    },
+    {
+      "type": "say",
+      "param1": "第三象限"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 3,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 30,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：第三象限 (-120, -90)",
+        "weight": 70,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "第三象限"
+        ],
+        "expectedX": -120,
+        "expectedY": -90,
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

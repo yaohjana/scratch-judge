@@ -1,0 +1,94 @@
+{
+  "code": "B15",
+  "title": "【新手村】五角星芒陣",
+  "difficulty": "Beginner",
+  "category": "720度轉角幾何",
+  "xpReward": 90,
+  "orderIndex": 15,
+  "isActive": true,
+  "story": "五角星的線條會轉兩圈 (720 度) 才回到起點，因此五個尖角每次要右轉 720 ÷ 5 = 144 度！",
+  "description": "從 (0, 0) 出發，使用「重複 5 次」包住「移動 100 點」與「右轉 144 度」，完成後說出「星芒完成」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "使用重複迴圈回到 (0, 0) 並說出「星芒完成」。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (5) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "motion",
+      "label": "右轉 (144) 度",
+      "opcode": "motion_turnright"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "0",
+      "param2": "0"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "5"
+    },
+    {
+      "type": "move",
+      "param1": "100"
+    },
+    {
+      "type": "turn_right",
+      "param1": "144"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say",
+      "param1": "星芒完成"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "control_repeat",
+      "motion_movesteps",
+      "motion_turnright"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [
+      {
+        "parentOpcode": "control_repeat",
+        "childOpcode": "motion_movesteps",
+        "description": "移動積木必須放在重複迴圈內"
+      }
+    ],
+    "minBlocks": 5,
+    "testCases": [
+      {
+        "name": "測資 #1：迴圈結構檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：回到原點 (0, 0)",
+        "weight": 60,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "星芒完成"
+        ],
+        "expectedX": 0,
+        "expectedY": 0,
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

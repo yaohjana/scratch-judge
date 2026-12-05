@@ -1,0 +1,163 @@
+{
+  "code": "A16",
+  "title": "【大師殿堂】十進位轉二進位編碼器",
+  "difficulty": "Advanced",
+  "category": "電腦數位系統進制轉換",
+  "xpReward": 330,
+  "orderIndex": 76,
+  "isActive": true,
+  "story": "電腦內部的資料都是用 0 和 1 的二進位儲存！透過不斷將正整數 N 除以 2 取餘數並「往前串接」到字串，就能把十進位轉成二進位！",
+  "description": "詢問非負整數 N，若 N = 0 說出「0」；否則使用「重複直到 N = 0」取 `N % 2` 往前組合成二進位字串後說出。",
+  "inputSpec": "輸入 1 個非負整數 N。",
+  "outputSpec": "說出對應的二進位字串。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複直到 ((N) = (0))",
+      "opcode": "control_repeat_until"
+    },
+    {
+      "category": "operators",
+      "label": "字串組合 (餘數) 和 (二進位)",
+      "opcode": "operator_join"
+    },
+    {
+      "category": "operators",
+      "label": "floor(N / 2)",
+      "opcode": "operator_mathop"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "十進位 N"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{N} = 0"
+    },
+    {
+      "type": "say",
+      "param1": "0"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "set_var",
+      "param1": "二進位",
+      "param2": "\"\""
+    },
+    {
+      "type": "repeat_until_start",
+      "param1": "{N} = 0"
+    },
+    {
+      "type": "set_var",
+      "param1": "bit",
+      "param2": "{N} % 2"
+    },
+    {
+      "type": "set_var",
+      "param1": "二進位",
+      "param2": "{bit} ~ {二進位}"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "floor({N} / 2)"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "二進位"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat_until",
+      "operator_mod",
+      "operator_join"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 9,
+    "testCases": [
+      {
+        "name": "測資 #1：進制轉換結構檢查",
+        "weight": 20,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：5 -> 101",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "5"
+        ],
+        "expectedOutputs": [
+          "101"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：13 -> 1101",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "13"
+        ],
+        "expectedOutputs": [
+          "1101"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：8 -> 1000",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "8"
+        ],
+        "expectedOutputs": [
+          "1000"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #5：0 -> 0",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "0"
+        ],
+        "expectedOutputs": [
+          "0"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

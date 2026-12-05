@@ -1,0 +1,64 @@
+{
+  "code": "C05",
+  "title": "【傳令密室】連敲三聲",
+  "difficulty": "Citadel",
+  "category": "迴圈裡的廣播",
+  "xpReward": 140,
+  "orderIndex": 205,
+  "isActive": false,
+  "story": "鐘樓藏在城牆裡。傳令官把「敲鐘」放進重複三次的迴圈，鐘每收到一次就應一聲。",
+  "description": "用重複 3 次，每次廣播「敲鐘」。另一個角色每收到一次「敲鐘」，就說出「噹」。總共要說出三次。",
+  "inputSpec": "不需要輸入。",
+  "outputSpec": "依序說出「噹」、「噹」、「噹」。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 3 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "events",
+      "label": "廣播（敲鐘）放在重複裡面",
+      "opcode": "event_broadcast"
+    },
+    {
+      "category": "events",
+      "label": "當我收到（敲鐘）",
+      "opcode": "event_whenbroadcastreceived"
+    }
+  ],
+  "recommendedSteps": [],
+  "judge": {
+    "requiredHatOpcodes": ["event_whenflagclicked", "event_whenbroadcastreceived"],
+    "requiredOpcodes": ["control_repeat", "event_broadcast", "event_whenbroadcastreceived", "looks_say"],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [
+      {
+        "parentOpcode": "control_repeat",
+        "childOpcode": "event_broadcast",
+        "description": "「廣播」要放在「重複」裡面，連敲三次。"
+      }
+    ],
+    "minBlocks": 5,
+    "testCases": [
+      {
+        "name": "測資 #1：廣播在重複裡面",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "重複 3 次的裡面要有廣播「敲鐘」。"
+      },
+      {
+        "name": "測資 #2：三聲噹",
+        "weight": 60,
+        "checkType": "ExecutionSayExact",
+        "inputs": [],
+        "expectedOutputs": ["噹", "噹", "噹"],
+        "tolerance": 2,
+        "failureHint": "每收到一次就說一次「噹」。"
+      }
+    ]
+  }
+}

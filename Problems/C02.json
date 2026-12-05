@@ -1,0 +1,53 @@
+{
+  "code": "C02",
+  "title": "【傳令密室】早晨與晚上",
+  "difficulty": "Citadel",
+  "category": "兩種廣播訊息",
+  "xpReward": 120,
+  "orderIndex": 202,
+  "isActive": false,
+  "story": "同一條走廊，火把會隨傳令改變招呼。早晨和晚上是兩個不同的訊息，守衛要聽得懂哪一種。",
+  "description": "傳令官按下綠旗後，先廣播「早晨」，再廣播「晚上」。守衛收到「早晨」說出「早安」，收到「晚上」說出「晚安」。",
+  "inputSpec": "不需要輸入。",
+  "outputSpec": "依序說出「早安」、「晚安」。",
+  "hints": [
+    {
+      "category": "events",
+      "label": "廣播（早晨）與廣播（晚上）",
+      "opcode": "event_broadcast"
+    },
+    {
+      "category": "events",
+      "label": "當我收到（早晨）／當我收到（晚上）",
+      "opcode": "event_whenbroadcastreceived"
+    }
+  ],
+  "recommendedSteps": [],
+  "judge": {
+    "requiredHatOpcodes": ["event_whenflagclicked", "event_whenbroadcastreceived"],
+    "requiredOpcodes": ["event_broadcast", "event_whenbroadcastreceived", "looks_say"],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：兩種訊息都接在綠旗上",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "要有兩個「當我收到」，訊息名稱分別是早晨和晚上。"
+      },
+      {
+        "name": "測資 #2：早安然後晚安",
+        "weight": 60,
+        "checkType": "ExecutionSayExact",
+        "inputs": [],
+        "expectedOutputs": ["早安", "晚安"],
+        "tolerance": 2,
+        "failureHint": "先廣播早晨、再廣播晚上，說出的句子要完全一樣。"
+      }
+    ]
+  }
+}

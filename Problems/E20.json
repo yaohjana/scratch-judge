@@ -1,0 +1,97 @@
+{
+  "code": "E20",
+  "title": "【冒險者】咒語字數統計員",
+  "difficulty": "Basic",
+  "category": "字串長度運算",
+  "xpReward": 115,
+  "orderIndex": 40,
+  "isActive": true,
+  "story": "魔法咒語太長念不完，太短又沒有威力！快使用「字串的長度」積木，幫法師數出輸入的咒語總共有幾個字元。",
+  "description": "詢問一段文字，使用「字串的長度」積木計算並說出字數。",
+  "inputSpec": "輸入 1 段文字。",
+  "outputSpec": "說出該文字的字元個數。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "(詢問的答案) 的長度",
+      "opcode": "operator_length"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "請輸入咒語："
+    },
+    {
+      "type": "set_var",
+      "param1": "字數",
+      "param2": "len({answer})"
+    },
+    {
+      "type": "say_var",
+      "param1": "字數"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_length"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 4,
+    "testCases": [
+      {
+        "name": "測資 #1：字串長度積木檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：Scratch -> 7",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "Scratch"
+        ],
+        "expectedOutputs": [
+          "7"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：Hello! -> 6",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "Hello!"
+        ],
+        "expectedOutputs": [
+          "6"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：台灣國中生 -> 5",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "台灣國中生"
+        ],
+        "expectedOutputs": [
+          "5"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

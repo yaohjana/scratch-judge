@@ -1,0 +1,141 @@
+{
+  "code": "A08",
+  "title": "【大師殿堂】冰雹數列（考拉茲猜想）",
+  "difficulty": "Advanced",
+  "category": "狀態機模擬演算",
+  "xpReward": 290,
+  "orderIndex": 68,
+  "isActive": true,
+  "story": "著名的數學「3n+1 猜想」：給定正整數 N，若為偶數就除以 2；若為奇數就變成 3×N + 1，不斷重複直到變成 1！請計算總共需要幾步。",
+  "description": "詢問正整數 N，使用「重複直到 N = 1」模擬上述規則並計算變換次數，最後說出步數。",
+  "inputSpec": "輸入 1 個正整數 N。",
+  "outputSpec": "說出從 N 變成 1 所需的總步數。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複直到 ((N) = (1))",
+      "opcode": "control_repeat_until"
+    },
+    {
+      "category": "control",
+      "label": "如果 ((N % 2) = 0) 那麼...否則",
+      "opcode": "control_if_else"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "N"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "步數",
+      "param2": "0"
+    },
+    {
+      "type": "repeat_until_start",
+      "param1": "{N} = 1"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{N} % 2 = 0"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{N} / 2"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{N} * 3 + 1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "change_var",
+      "param1": "步數",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "步數"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat_until",
+      "control_if_else",
+      "operator_mod"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 9,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：N=6 -> 8 步",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "6"
+        ],
+        "expectedOutputs": [
+          "8"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：N=1 -> 0 步",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "1"
+        ],
+        "expectedOutputs": [
+          "0"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：N=27 -> 111 步",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "27"
+        ],
+        "expectedOutputs": [
+          "111"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

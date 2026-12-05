@@ -1,0 +1,115 @@
+{
+  "code": "E09",
+  "title": "【冒險者】三角形面積計算器",
+  "difficulty": "Basic",
+  "category": "幾何除法運算",
+  "xpReward": 105,
+  "orderIndex": 29,
+  "isActive": true,
+  "story": "別忘了三角形面積公式要除以 2！請幫建築師計算三角形屋頂的面積：底 × 高 ÷ 2。",
+  "description": "依序詢問三角形的「底」與「高」，計算面積並說出答案。",
+  "inputSpec": "依序輸入 2 個正數：底、高。",
+  "outputSpec": "說出面積數值。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "((底) * (高)) / (2)",
+      "opcode": "operator_divide"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "底"
+    },
+    {
+      "type": "set_var",
+      "param1": "底",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "高"
+    },
+    {
+      "type": "set_var",
+      "param1": "高",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "面積",
+      "param2": "{底} * {高} / 2"
+    },
+    {
+      "type": "say_var",
+      "param1": "面積"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_multiply",
+      "operator_divide"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：乘除積木檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：10*6/2 = 30",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10",
+          "6"
+        ],
+        "expectedOutputs": [
+          "30"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：7*5/2 = 17.5",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "7",
+          "5"
+        ],
+        "expectedOutputs": [
+          "17.5"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：12*8/2 = 48",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "12",
+          "8"
+        ],
+        "expectedOutputs": [
+          "48"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

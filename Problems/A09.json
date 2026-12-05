@@ -1,0 +1,139 @@
+{
+  "code": "A09",
+  "title": "【大師殿堂】整數位數拆解計數器",
+  "difficulty": "Advanced",
+  "category": "整數除以10捨去位數",
+  "xpReward": 270,
+  "orderIndex": 69,
+  "isActive": true,
+  "story": "如果不靠字串長度，數學上要怎麼知道一個整數有幾位數？只要不斷把 N 除以 10 並無條件捨去 (`floor`)，看看幾次後變成 0！",
+  "description": "詢問非負整數 N。若 N = 0 說出 1；否則使用「重複直到 N = 0」將 N 設為 `floor(N / 10)` 並計數，最後說出總位數。",
+  "inputSpec": "輸入 1 個非負整數 N。",
+  "outputSpec": "說出 N 共有幾位數。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複直到 ((N) = (0))",
+      "opcode": "control_repeat_until"
+    },
+    {
+      "category": "operators",
+      "label": "無條件捨去 floor(N / 10)",
+      "opcode": "operator_mathop"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "N"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{N} = 0"
+    },
+    {
+      "type": "say",
+      "param1": "1"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "set_var",
+      "param1": "位數",
+      "param2": "0"
+    },
+    {
+      "type": "repeat_until_start",
+      "param1": "{N} = 0"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "floor({N} / 10)"
+    },
+    {
+      "type": "change_var",
+      "param1": "位數",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "位數"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat_until",
+      "operator_mathop"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：位數拆解結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：12345 -> 5 位",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "12345"
+        ],
+        "expectedOutputs": [
+          "5"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：9 -> 1 位",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "9"
+        ],
+        "expectedOutputs": [
+          "1"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：0 -> 1 位",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "0"
+        ],
+        "expectedOutputs": [
+          "1"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

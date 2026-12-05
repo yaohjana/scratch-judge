@@ -1,0 +1,75 @@
+{
+  "code": "B09",
+  "title": "【新手村】X 軸水平橫移特訓",
+  "difficulty": "Beginner",
+  "category": "座標增量 (dx)",
+  "xpReward": 65,
+  "orderIndex": 9,
+  "isActive": true,
+  "story": "不想每次都重新算絕對座標？用「x 改變」積木可以直接往右或往左平移！角色目前站在 (-50, 0)，請將它的 X 座標增加 150。",
+  "description": "先定位到 (-50, 0)，再使用「x 改變 150」積木向右移動，最後說出「水平移動成功」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "使用 motion_changexby 到達 (100, 0) 並說出「水平移動成功」。",
+  "hints": [
+    {
+      "category": "motion",
+      "label": "定位到 x:(-50) y:(0)",
+      "opcode": "motion_gotoxy"
+    },
+    {
+      "category": "motion",
+      "label": "x 改變 (150)",
+      "opcode": "motion_changexby"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "-50",
+      "param2": "0"
+    },
+    {
+      "type": "change_x",
+      "param1": "150"
+    },
+    {
+      "type": "say",
+      "param1": "水平移動成功"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "motion_changexby"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 4,
+    "testCases": [
+      {
+        "name": "測資 #1：x 改變積木檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：到達 (100, 0)",
+        "weight": 60,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "水平移動成功"
+        ],
+        "expectedX": 100,
+        "expectedY": 0,
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

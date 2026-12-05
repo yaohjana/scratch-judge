@@ -1,0 +1,67 @@
+{
+  "code": "C06",
+  "title": "【傳令密室】看分數傳令",
+  "difficulty": "Citadel",
+  "category": "條件廣播",
+  "xpReward": 160,
+  "orderIndex": 206,
+  "isActive": false,
+  "story": "密室盡頭的門會聽分數。滿 60 分就傳「通過」，不到 60 分就傳「再練」。守門的角色只負責把聽到的訊息說出來。",
+  "description": "詢問分數並存進變數「分數」。如果分數沒有小於 60，廣播「通過」，否則廣播「再練」。另一個角色收到「通過」說出「通過了」，收到「再練」說出「再練一次」。變數請設成所有角色都能用。",
+  "inputSpec": "輸入 1 個整數分數。",
+  "outputSpec": "60 分以上說出「通過了」；未滿 60 分說出「再練一次」。",
+  "hints": [
+    {
+      "category": "sensing",
+      "label": "詢問分數並等待",
+      "opcode": "sensing_askandwait"
+    },
+    {
+      "category": "control",
+      "label": "如果…那麼…否則",
+      "opcode": "control_if_else"
+    },
+    {
+      "category": "events",
+      "label": "廣播（通過）或廣播（再練）",
+      "opcode": "event_broadcast"
+    }
+  ],
+  "recommendedSteps": [],
+  "judge": {
+    "requiredHatOpcodes": ["event_whenflagclicked", "event_whenbroadcastreceived"],
+    "requiredOpcodes": ["sensing_askandwait", "data_setvariableto", "control_if_else", "event_broadcast", "event_whenbroadcastreceived", "looks_say"],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：分數決定廣播哪一句",
+        "weight": 30,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "如果和否則裡各放一種廣播。"
+      },
+      {
+        "name": "測資 #2：輸入 80",
+        "weight": 35,
+        "checkType": "ExecutionSayExact",
+        "inputs": ["80"],
+        "expectedOutputs": ["通過了"],
+        "tolerance": 2,
+        "failureHint": "80 分要廣播「通過」。"
+      },
+      {
+        "name": "測資 #3：輸入 59",
+        "weight": 35,
+        "checkType": "ExecutionSayExact",
+        "inputs": ["59"],
+        "expectedOutputs": ["再練一次"],
+        "tolerance": 2,
+        "failureHint": "未滿 60 分要廣播「再練」。"
+      }
+    ]
+  }
+}

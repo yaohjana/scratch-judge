@@ -1,0 +1,131 @@
+{
+  "code": "A11",
+  "title": "【大師殿堂】魔鏡數字反轉術",
+  "difficulty": "Advanced",
+  "category": "數字反轉演算法",
+  "xpReward": 290,
+  "orderIndex": 71,
+  "isActive": true,
+  "story": "把整數 1234 照魔鏡左右反轉會變成 4321！秘訣是每取出一個個位數 d，就把反轉結果乘以 10 再加上 d：`rev = rev * 10 + d`！",
+  "description": "詢問正整數 N，使用迴圈與位數拆解技巧算出反轉後的整數並說出來（尾數為 0 反轉後如 500 -> 5）。",
+  "inputSpec": "輸入 1 個正整數 N。",
+  "outputSpec": "說出反轉後的整數數值。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "(反轉 * 10) + (N % 10)",
+      "opcode": "operator_add"
+    },
+    {
+      "category": "control",
+      "label": "重複直到 ((N) = (0))",
+      "opcode": "control_repeat_until"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "N"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "反轉",
+      "param2": "0"
+    },
+    {
+      "type": "repeat_until_start",
+      "param1": "{N} = 0"
+    },
+    {
+      "type": "set_var",
+      "param1": "d",
+      "param2": "{N} % 10"
+    },
+    {
+      "type": "set_var",
+      "param1": "反轉",
+      "param2": "{反轉} * 10 + {d}"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "floor({N} / 10)"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "反轉"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat_until",
+      "operator_mod",
+      "operator_multiply"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：數字反轉結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：1234 -> 4321",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "1234"
+        ],
+        "expectedOutputs": [
+          "4321"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：500 -> 5",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "500"
+        ],
+        "expectedOutputs": [
+          "5"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：907 -> 709",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "907"
+        ],
+        "expectedOutputs": [
+          "709"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

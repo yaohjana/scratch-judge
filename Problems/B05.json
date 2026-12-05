@@ -1,0 +1,71 @@
+{
+  "code": "B05",
+  "title": "【新手村】回到舞台中心",
+  "difficulty": "Beginner",
+  "category": "舞台原點概念",
+  "xpReward": 50,
+  "orderIndex": 5,
+  "isActive": true,
+  "story": "在 Scratch 舞台上，正中央的原點座標是 (0, 0)。每次動畫開始前，把角色歸位到中心是好習慣！",
+  "description": "當綠旗被點擊時，讓角色定位到 x = 0, y = 0，並說出「歸零完畢」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "角色座標位於 (0, 0) 且說出「歸零完畢」。",
+  "hints": [
+    {
+      "category": "motion",
+      "label": "定位到 x:(0) y:(0)",
+      "opcode": "motion_gotoxy"
+    },
+    {
+      "category": "looks",
+      "label": "說出 [歸零完畢]",
+      "opcode": "looks_say"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "0",
+      "param2": "0"
+    },
+    {
+      "type": "say",
+      "param1": "歸零完畢"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "motion_gotoxy"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 3,
+    "testCases": [
+      {
+        "name": "測資 #1：定位積木檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：原點定位 (0, 0)",
+        "weight": 60,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "歸零完畢"
+        ],
+        "expectedX": 0,
+        "expectedY": 0,
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

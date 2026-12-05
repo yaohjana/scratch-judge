@@ -1,0 +1,163 @@
+{
+  "code": "A03",
+  "title": "【大師殿堂】費氏數列能量塔",
+  "difficulty": "Advanced",
+  "category": "動態遞推演算法",
+  "xpReward": 320,
+  "orderIndex": 63,
+  "isActive": true,
+  "story": "古代高塔的每一層魔力值遵循費波那契數列：1, 1, 2, 3, 5, 8, 13, 21...（從第 3 層開始每層都是前兩層相加）。",
+  "description": "輸入正整數 N (N ≥ 1)，計算費氏數列第 N 項 F(N) 的值並讓角色說出答案。",
+  "inputSpec": "輸入 1 個正整數 N。",
+  "outputSpec": "說出費氏數列第 N 項的值。",
+  "hints": [
+    {
+      "category": "variables",
+      "label": "變數 [下一個] 設為 (a + b)",
+      "opcode": "data_setvariableto"
+    },
+    {
+      "category": "control",
+      "label": "重複 (N - 2) 次",
+      "opcode": "control_repeat"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "項數 N："
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "a",
+      "param2": "1"
+    },
+    {
+      "type": "set_var",
+      "param1": "b",
+      "param2": "1"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{N} > 2"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{N} - 2"
+    },
+    {
+      "type": "set_var",
+      "param1": "下一個",
+      "param2": "{a} + {b}"
+    },
+    {
+      "type": "set_var",
+      "param1": "a",
+      "param2": "{b}"
+    },
+    {
+      "type": "set_var",
+      "param1": "b",
+      "param2": "{下一個}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "b"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say",
+      "param1": "1"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "operator_add",
+      "data_setvariableto"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 10,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 20,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：N=2 -> 1",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "2"
+        ],
+        "expectedOutputs": [
+          "1"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：N=6 -> 8",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "6"
+        ],
+        "expectedOutputs": [
+          "8"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：N=8 -> 21",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "8"
+        ],
+        "expectedOutputs": [
+          "21"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #5：N=10 -> 55",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10"
+        ],
+        "expectedOutputs": [
+          "55"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

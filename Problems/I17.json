@@ -1,0 +1,120 @@
+{
+  "code": "I17",
+  "title": "【勇者試煉】細菌分裂模擬器",
+  "difficulty": "Intermediate",
+  "category": "指數倍增迴圈",
+  "xpReward": 185,
+  "orderIndex": 57,
+  "isActive": true,
+  "story": "生物課觀察細菌分裂：一開始有 1 隻細菌，每過 1 小時所有細菌數量就會變成原來的 2 倍！請問過了 H 小時後共有幾隻？",
+  "description": "詢問小時數 H，初始數量設為 1，使用「重複 H 次」每次將數量乘以 2，最後說出細菌總數。",
+  "inputSpec": "輸入 1 個非負整數 H。",
+  "outputSpec": "說出 H 小時後的細菌數。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (H) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "operators",
+      "label": "(細菌數) * (2)",
+      "opcode": "operator_multiply"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "經過幾小時："
+    },
+    {
+      "type": "set_var",
+      "param1": "H",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "細菌數",
+      "param2": "1"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{H}"
+    },
+    {
+      "type": "set_var",
+      "param1": "細菌數",
+      "param2": "{細菌數} * 2"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "細菌數"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "operator_multiply"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：0 小時 -> 1",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "0"
+        ],
+        "expectedOutputs": [
+          "1"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：4 小時 -> 16",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "4"
+        ],
+        "expectedOutputs": [
+          "16"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：10 小時 -> 1024",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10"
+        ],
+        "expectedOutputs": [
+          "1024"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

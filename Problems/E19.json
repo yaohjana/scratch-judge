@@ -1,0 +1,127 @@
+{
+  "code": "E19",
+  "title": "【冒險者】三科段考平均",
+  "difficulty": "Basic",
+  "category": "平均值計算",
+  "xpReward": 120,
+  "orderIndex": 39,
+  "isActive": true,
+  "story": "國文、英文、數學三科成績出爐了！寫一個程式幫忙算出這三科的平均分數吧。",
+  "description": "依序詢問 3 科成績 A、B、C，計算平均 = (A + B + C) ÷ 3 並說出來。",
+  "inputSpec": "依序輸入 3 個成績數值。",
+  "outputSpec": "說出三科的平均分數。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "((A + B) + C) / 3",
+      "opcode": "operator_divide"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "第1科"
+    },
+    {
+      "type": "set_var",
+      "param1": "A",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "第2科"
+    },
+    {
+      "type": "set_var",
+      "param1": "B",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "第3科"
+    },
+    {
+      "type": "set_var",
+      "param1": "C",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "平均",
+      "param2": "({A} + {B} + {C}) / 3"
+    },
+    {
+      "type": "say_var",
+      "param1": "平均"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_add",
+      "operator_divide"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：加法與除法檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：[80, 90, 100] -> 90",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "80",
+          "90",
+          "100"
+        ],
+        "expectedOutputs": [
+          "90"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：[70, 80, 81] -> 77",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "70",
+          "80",
+          "81"
+        ],
+        "expectedOutputs": [
+          "77"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：[60, 61, 62] -> 61",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "60",
+          "61",
+          "62"
+        ],
+        "expectedOutputs": [
+          "61"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

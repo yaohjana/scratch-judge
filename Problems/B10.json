@@ -1,0 +1,75 @@
+{
+  "code": "B10",
+  "title": "【新手村】Y 軸垂直電梯特訓",
+  "difficulty": "Beginner",
+  "category": "垂直座標增量 (dy)",
+  "xpReward": 65,
+  "orderIndex": 10,
+  "isActive": true,
+  "story": "魔法電梯只能上下移動！角色從地下室 (0, -40) 搭電梯往上 120 步，猜猜會到達 Y 座標多少呢？",
+  "description": "先定位到 (0, -40)，使用「y 改變 120」積木往上移動，最後說出「抵達頂樓」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "使用 motion_changeyby 到達 (0, 80) 並說出「抵達頂樓」。",
+  "hints": [
+    {
+      "category": "motion",
+      "label": "定位到 x:(0) y:(-40)",
+      "opcode": "motion_gotoxy"
+    },
+    {
+      "category": "motion",
+      "label": "y 改變 (120)",
+      "opcode": "motion_changeyby"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "0",
+      "param2": "-40"
+    },
+    {
+      "type": "change_y",
+      "param1": "120"
+    },
+    {
+      "type": "say",
+      "param1": "抵達頂樓"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "motion_changeyby"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 4,
+    "testCases": [
+      {
+        "name": "測資 #1：y 改變積木檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：到達 (0, 80)",
+        "weight": 60,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "抵達頂樓"
+        ],
+        "expectedX": 0,
+        "expectedY": 80,
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

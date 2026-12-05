@@ -1,0 +1,69 @@
+{
+  "code": "B07",
+  "title": "【新手村】認識第一象限",
+  "difficulty": "Beginner",
+  "category": "四象限座標系",
+  "xpReward": 55,
+  "orderIndex": 7,
+  "isActive": true,
+  "story": "數學課學過直角坐標系的「第一象限」X 與 Y 都是正數（右上方）。請把角色送到第一象限的補給站 (120, 80)！",
+  "description": "當綠旗被點擊時，讓角色定位到 (120, 80) 並說出「第一象限」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "角色位於 (120, 80) 且說出「第一象限」。",
+  "hints": [
+    {
+      "category": "motion",
+      "label": "定位到 x:(120) y:(80)",
+      "opcode": "motion_gotoxy"
+    },
+    {
+      "category": "looks",
+      "label": "說出 [第一象限]",
+      "opcode": "looks_say"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "120",
+      "param2": "80"
+    },
+    {
+      "type": "say",
+      "param1": "第一象限"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 3,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 30,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：第一象限 (120, 80)",
+        "weight": 70,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "第一象限"
+        ],
+        "expectedX": 120,
+        "expectedY": 80,
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

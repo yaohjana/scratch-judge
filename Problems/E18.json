@@ -1,0 +1,97 @@
+{
+  "code": "E18",
+  "title": "【冒險者】絕對值距離測定",
+  "difficulty": "Basic",
+  "category": "數學函式 abs",
+  "xpReward": 115,
+  "orderIndex": 38,
+  "isActive": true,
+  "story": "數線上的距離永遠是正數或零！不管往右走還是往左走，用「abs (絕對值)」函式積木就能立刻算出距離原點的長度。",
+  "description": "詢問一個數字 X，使用數學運算積木 `abs` 算出它的絕對值並說出來。",
+  "inputSpec": "輸入 1 個數字。",
+  "outputSpec": "說出該數字的絕對值。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "abs (詢問的答案)",
+      "opcode": "operator_mathop"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "請輸入數字："
+    },
+    {
+      "type": "set_var",
+      "param1": "距離",
+      "param2": "abs({answer})"
+    },
+    {
+      "type": "say_var",
+      "param1": "距離"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_mathop"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 4,
+    "testCases": [
+      {
+        "name": "測資 #1：數學函式積木檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：|-18| = 18",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "-18"
+        ],
+        "expectedOutputs": [
+          "18"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：|25| = 25",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "25"
+        ],
+        "expectedOutputs": [
+          "25"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：|0| = 0",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "0"
+        ],
+        "expectedOutputs": [
+          "0"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

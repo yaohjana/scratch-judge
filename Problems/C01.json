@@ -1,0 +1,58 @@
+{
+  "code": "C01",
+  "title": "【傳令密室】城門開了",
+  "difficulty": "Citadel",
+  "category": "廣播訊息",
+  "xpReward": 120,
+  "orderIndex": 201,
+  "isActive": false,
+  "story": "赤焰機巧堡的大廳很暗，只有火把照著石牆。傳令官站在門邊，守衛站在另一側。傳令官一喊，守衛才知道城門可以開。",
+  "description": "做兩個角色。傳令官按下綠旗後，廣播訊息「開城門」。守衛收到「開城門」時，說出「城門開了」。",
+  "inputSpec": "不需要輸入。",
+  "outputSpec": "守衛說出「城門開了」。",
+  "hints": [
+    {
+      "category": "events",
+      "label": "廣播（開城門）",
+      "opcode": "event_broadcast"
+    },
+    {
+      "category": "events",
+      "label": "當我收到（開城門）",
+      "opcode": "event_whenbroadcastreceived"
+    },
+    {
+      "category": "looks",
+      "label": "說出（城門開了）",
+      "opcode": "looks_say"
+    }
+  ],
+  "recommendedSteps": [],
+  "judge": {
+    "requiredHatOpcodes": ["event_whenflagclicked", "event_whenbroadcastreceived"],
+    "requiredOpcodes": ["event_broadcast", "event_whenbroadcastreceived", "looks_say"],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 4,
+    "testCases": [
+      {
+        "name": "測資 #1：有綠旗、廣播與接收",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "綠旗後面要有廣播，另一個角色要有「當我收到」。"
+      },
+      {
+        "name": "測資 #2：城門開了",
+        "weight": 60,
+        "checkType": "ExecutionSayExact",
+        "inputs": [],
+        "expectedOutputs": ["城門開了"],
+        "tolerance": 2,
+        "failureHint": "訊息名稱要是「開城門」，收到後說出「城門開了」。"
+      }
+    ]
+  }
+}

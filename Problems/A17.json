@@ -1,0 +1,186 @@
+{
+  "code": "A17",
+  "title": "【大師殿堂】泰波那契數列",
+  "difficulty": "Advanced",
+  "category": "三項滑動遞推",
+  "xpReward": 320,
+  "orderIndex": 77,
+  "isActive": true,
+  "story": "挑戰進階版費氏數列！泰波那契數列 (Tribonacci) 每一項是「前三項」之和：T(1)=1, T(2)=1, T(3)=2, T(4)=4, T(5)=7, T(6)=13...",
+  "description": "詢問正整數 N (N ≥ 1)，計算並說出泰波那契數列第 N 項的值。",
+  "inputSpec": "輸入 1 個正整數 N。",
+  "outputSpec": "說出泰波那契數列第 N 項的值。",
+  "hints": [
+    {
+      "category": "variables",
+      "label": "變數輪替更新 a, b, c",
+      "opcode": "data_setvariableto"
+    },
+    {
+      "category": "control",
+      "label": "重複 (N - 3) 次",
+      "opcode": "control_repeat"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "N"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{N} <= 2"
+    },
+    {
+      "type": "say",
+      "param1": "1"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{N} = 3"
+    },
+    {
+      "type": "say",
+      "param1": "2"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "set_var",
+      "param1": "a",
+      "param2": "1"
+    },
+    {
+      "type": "set_var",
+      "param1": "b",
+      "param2": "1"
+    },
+    {
+      "type": "set_var",
+      "param1": "c",
+      "param2": "2"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{N} - 3"
+    },
+    {
+      "type": "set_var",
+      "param1": "next",
+      "param2": "{a} + {b} + {c}"
+    },
+    {
+      "type": "set_var",
+      "param1": "a",
+      "param2": "{b}"
+    },
+    {
+      "type": "set_var",
+      "param1": "b",
+      "param2": "{c}"
+    },
+    {
+      "type": "set_var",
+      "param1": "c",
+      "param2": "{next}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "c"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "operator_add"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 10,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 20,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：N=1 -> 1",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "1"
+        ],
+        "expectedOutputs": [
+          "1"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：N=4 -> 4",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "4"
+        ],
+        "expectedOutputs": [
+          "4"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：N=6 -> 13",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "6"
+        ],
+        "expectedOutputs": [
+          "13"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #5：N=7 -> 24",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "7"
+        ],
+        "expectedOutputs": [
+          "24"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

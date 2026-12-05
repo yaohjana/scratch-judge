@@ -1,0 +1,138 @@
+{
+  "code": "I05",
+  "title": "【勇者試煉】奇數能量總和",
+  "difficulty": "Intermediate",
+  "category": "奇數篩選累加",
+  "xpReward": 170,
+  "orderIndex": 45,
+  "isActive": true,
+  "story": "這次換計算攻擊水晶！請統計從 1 到 N 之間所有「奇數」（除以 2 餘數等於 1）的總和。",
+  "description": "詢問正整數 N，使用迴圈加總 1 到 N 的所有奇數並說出總和。",
+  "inputSpec": "輸入 1 個正整數 N。",
+  "outputSpec": "說出 1..N 所有奇數之和。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (N) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "control",
+      "label": "如果 ((i % 2) = 1) 那麼",
+      "opcode": "control_if"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "N"
+    },
+    {
+      "type": "set_var",
+      "param1": "N",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "總和",
+      "param2": "0"
+    },
+    {
+      "type": "set_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{N}"
+    },
+    {
+      "type": "if_start",
+      "param1": "{i} % 2 = 1"
+    },
+    {
+      "type": "change_var",
+      "param1": "總和",
+      "param2": "{i}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "change_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "總和"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "control_if",
+      "operator_mod"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：N=5 -> 9",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "5"
+        ],
+        "expectedOutputs": [
+          "9"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：N=10 -> 25",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10"
+        ],
+        "expectedOutputs": [
+          "25"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：N=1 -> 1",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "1"
+        ],
+        "expectedOutputs": [
+          "1"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

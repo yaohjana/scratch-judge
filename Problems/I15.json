@@ -1,0 +1,166 @@
+{
+  "code": "I15",
+  "title": "【勇者試煉】成績等第評定官",
+  "difficulty": "Intermediate",
+  "category": "多層巢狀條件分支",
+  "xpReward": 195,
+  "orderIndex": 55,
+  "isActive": true,
+  "story": "學校成績單要自動換算成五個等第：90 分以上「優」、80~89「甲」、70~79「乙」、60~69「丙」、未滿 60「丁」。",
+  "description": "詢問成績 S，依上述區間判斷並說出「優」、「甲」、「乙」、「丙」或「丁」。",
+  "inputSpec": "輸入 1 個成績（0~100）。",
+  "outputSpec": "說出對應的單一字元等第。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "巢狀 如果...那麼...否則",
+      "opcode": "control_if_else"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "成績："
+    },
+    {
+      "type": "set_var",
+      "param1": "S",
+      "param2": "{answer}"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{S} >= 90"
+    },
+    {
+      "type": "say",
+      "param1": "優"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{S} >= 80"
+    },
+    {
+      "type": "say",
+      "param1": "甲"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{S} >= 70"
+    },
+    {
+      "type": "say",
+      "param1": "乙"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{S} >= 60"
+    },
+    {
+      "type": "say",
+      "param1": "丙"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say",
+      "param1": "丁"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_if_else"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 20,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：95 -> 優",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "95"
+        ],
+        "expectedOutputs": [
+          "優"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：82 -> 甲",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "82"
+        ],
+        "expectedOutputs": [
+          "甲"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：70 -> 乙",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "70"
+        ],
+        "expectedOutputs": [
+          "乙"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #5：40 -> 丁",
+        "weight": 20,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "40"
+        ],
+        "expectedOutputs": [
+          "丁"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

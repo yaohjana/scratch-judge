@@ -1,0 +1,64 @@
+{
+  "code": "B01",
+  "title": "【新手村】貓咪開口打招呼",
+  "difficulty": "Beginner",
+  "category": "事件與外觀",
+  "xpReward": 50,
+  "orderIndex": 1,
+  "isActive": true,
+  "story": "歡迎來到 ScratchQuest 魔法王國！你的第一隻夥伴「橘貓」剛睡醒，快使用事件積木與外觀積木，教牠在點擊綠旗後向大家問好吧！",
+  "description": "當綠旗被點擊時，讓角色說出「你好，Scratch！」。",
+  "inputSpec": "無輸入（直接點擊綠旗執行）",
+  "outputSpec": "角色必須說出包含「你好，Scratch！」的對話泡泡。",
+  "hints": [
+    {
+      "category": "events",
+      "label": "當 ⚑ 被點擊",
+      "opcode": "event_whenflagclicked"
+    },
+    {
+      "category": "looks",
+      "label": "說出 [你好，Scratch！]",
+      "opcode": "looks_say"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "say",
+      "param1": "你好，Scratch！"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 2,
+    "testCases": [
+      {
+        "name": "測資 #1：積木起手與連接檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "記得把「說出」積木接在「當綠旗被點擊」下方喔！"
+      },
+      {
+        "name": "測資 #2：問候語內容檢查",
+        "weight": 60,
+        "checkType": "ExecutionSayContains",
+        "inputs": [],
+        "expectedOutputs": [
+          "你好，Scratch！"
+        ],
+        "tolerance": 2,
+        "failureHint": "請確認文字內容完全符合「你好，Scratch！」。"
+      }
+    ]
+  }
+}

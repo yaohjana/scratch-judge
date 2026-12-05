@@ -1,0 +1,147 @@
+{
+  "code": "I09",
+  "title": "【勇者試煉】區間連加器",
+  "difficulty": "Intermediate",
+  "category": "任意起訖區間迴圈",
+  "xpReward": 185,
+  "orderIndex": 49,
+  "isActive": true,
+  "story": "這次不是從 1 開始加！請詢問起始整數 A 與結束整數 B（保證 A ≤ B），算出 A + (A+1) + ... + B 的總和。",
+  "description": "依序輸入 A 與 B，用迴圈重複 (B - A + 1) 次累加從 A 到 B 的整數並說出總和。",
+  "inputSpec": "依序輸入 2 個整數 A、B (A ≤ B)。",
+  "outputSpec": "說出 A 到 B 之間所有整數的總和。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (B - A + 1) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "variables",
+      "label": "變數 [總和] 改變 (i)",
+      "opcode": "data_changevariableby"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "A"
+    },
+    {
+      "type": "set_var",
+      "param1": "A",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "B"
+    },
+    {
+      "type": "set_var",
+      "param1": "B",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "總和",
+      "param2": "0"
+    },
+    {
+      "type": "set_var",
+      "param1": "i",
+      "param2": "{A}"
+    },
+    {
+      "type": "set_var",
+      "param1": "次數",
+      "param2": "{B} - {A} + 1"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{次數}"
+    },
+    {
+      "type": "change_var",
+      "param1": "總和",
+      "param2": "{i}"
+    },
+    {
+      "type": "change_var",
+      "param1": "i",
+      "param2": "1"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "總和"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "data_changevariableby"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：[3, 7] -> 25",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "3",
+          "7"
+        ],
+        "expectedOutputs": [
+          "25"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：[10, 10] -> 10",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10",
+          "10"
+        ],
+        "expectedOutputs": [
+          "10"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：[1, 10] -> 55",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "1",
+          "10"
+        ],
+        "expectedOutputs": [
+          "55"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

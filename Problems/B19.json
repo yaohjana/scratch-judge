@@ -1,0 +1,80 @@
+{
+  "code": "B19",
+  "title": "【新手村】L 型走廊導航",
+  "difficulty": "Beginner",
+  "category": "獨立設定 X 與 Y",
+  "xpReward": 70,
+  "orderIndex": 19,
+  "isActive": true,
+  "story": "迷宮走廊先往右走再往下走！這次我們練習使用「x 設為」與「y 設為」兩個獨立積木來控制座標。",
+  "description": "從 (0, 0) 出發，將「x 設為 60」，再將「y 設為 -90」，最後說出「到達終點」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "使用 motion_setx 與 motion_sety 到達 (60, -90) 並說出「到達終點」。",
+  "hints": [
+    {
+      "category": "motion",
+      "label": "x 設為 (60)",
+      "opcode": "motion_setx"
+    },
+    {
+      "category": "motion",
+      "label": "y 設為 (-90)",
+      "opcode": "motion_sety"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "0",
+      "param2": "0"
+    },
+    {
+      "type": "set_x",
+      "param1": "60"
+    },
+    {
+      "type": "set_y",
+      "param1": "-90"
+    },
+    {
+      "type": "say",
+      "param1": "到達終點"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "motion_setx",
+      "motion_sety"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 4,
+    "testCases": [
+      {
+        "name": "測資 #1：setx/sety 積木檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：終點座標 (60, -90)",
+        "weight": 60,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "到達終點"
+        ],
+        "expectedX": 60,
+        "expectedY": -90,
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

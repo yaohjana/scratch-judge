@@ -1,0 +1,84 @@
+{
+  "code": "B18",
+  "title": "【新手村】左右轉向折返跑",
+  "difficulty": "Beginner",
+  "category": "轉向 180 度概念",
+  "xpReward": 70,
+  "orderIndex": 18,
+  "isActive": true,
+  "story": "體育課要測驗折返跑！從 (0, 0) 往前跑 80 步後，向後轉 180 度再跑 80 步回到起點！",
+  "description": "先定位到 (0, 0)，移動 80 點，右轉 180 度，再移動 80 點，最後說出「折返完成」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "最後回到 (0, 0) 並說出「折返完成」。",
+  "hints": [
+    {
+      "category": "motion",
+      "label": "移動 (80) 點",
+      "opcode": "motion_movesteps"
+    },
+    {
+      "category": "motion",
+      "label": "右轉 (180) 度",
+      "opcode": "motion_turnright"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "0",
+      "param2": "0"
+    },
+    {
+      "type": "move",
+      "param1": "80"
+    },
+    {
+      "type": "turn_right",
+      "param1": "180"
+    },
+    {
+      "type": "move",
+      "param1": "80"
+    },
+    {
+      "type": "say",
+      "param1": "折返完成"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "motion_movesteps",
+      "motion_turnright"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 5,
+    "testCases": [
+      {
+        "name": "測資 #1：移動與轉向檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：折返回到原點 (0, 0)",
+        "weight": 60,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "折返完成"
+        ],
+        "expectedX": 0,
+        "expectedY": 0,
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

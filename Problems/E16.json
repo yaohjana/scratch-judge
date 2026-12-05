@@ -1,0 +1,112 @@
+{
+  "code": "E16",
+  "title": "【冒險者】五的倍數檢定器",
+  "difficulty": "Basic",
+  "category": "倍數與餘數判別",
+  "xpReward": 110,
+  "orderIndex": 36,
+  "isActive": true,
+  "story": "一個整數如果能被 5 整除，它除以 5 的餘數就會等於 0。試著幫數字做 5 的倍數快篩吧！",
+  "description": "詢問一個整數。若除以 5 的餘數等於 0，說出「是5的倍數」；否則說出「不是5的倍數」。",
+  "inputSpec": "輸入 1 個整數。",
+  "outputSpec": "說出「是5的倍數」或「不是5的倍數」。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "(詢問的答案) 除以 (5) 的餘數",
+      "opcode": "operator_mod"
+    },
+    {
+      "category": "control",
+      "label": "如果...那麼...否則",
+      "opcode": "control_if_else"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "請輸入整數："
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{answer} % 5 = 0"
+    },
+    {
+      "type": "say",
+      "param1": "是5的倍數"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "say",
+      "param1": "不是5的倍數"
+    },
+    {
+      "type": "end_block"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_mod",
+      "control_if_else"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 5,
+    "testCases": [
+      {
+        "name": "測資 #1：餘數積木檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：25",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "25"
+        ],
+        "expectedOutputs": [
+          "是5的倍數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：17",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "17"
+        ],
+        "expectedOutputs": [
+          "不是5的倍數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：0",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "0"
+        ],
+        "expectedOutputs": [
+          "是5的倍數"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "code": "A06",
+  "title": "【大師殿堂】輾轉相除法：最大公因數",
+  "difficulty": "Advanced",
+  "category": "歐幾里得演算法 (GCD)",
+  "xpReward": 300,
+  "orderIndex": 66,
+  "isActive": true,
+  "story": "計算兩個大數的最大公因數 (GCD)，不需要慢慢找因數！使用「輾轉相除法」：重複直到 B = 0，每次算出 r = A % B，然後把 A 設為 B、B 設為 r！",
+  "description": "依序詢問兩個正整數 A 與 B，使用輾轉相除法（「重複直到 B = 0」）求出最大公因數並說出答案。",
+  "inputSpec": "依序輸入 2 個正整數 A、B。",
+  "outputSpec": "說出 A 與 B 的最大公因數。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複直到 ((B) = (0))",
+      "opcode": "control_repeat_until"
+    },
+    {
+      "category": "operators",
+      "label": "(A) 除以 (B) 的餘數",
+      "opcode": "operator_mod"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "A"
+    },
+    {
+      "type": "set_var",
+      "param1": "A",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "B"
+    },
+    {
+      "type": "set_var",
+      "param1": "B",
+      "param2": "{answer}"
+    },
+    {
+      "type": "repeat_until_start",
+      "param1": "{B} = 0"
+    },
+    {
+      "type": "set_var",
+      "param1": "r",
+      "param2": "{A} % {B}"
+    },
+    {
+      "type": "set_var",
+      "param1": "A",
+      "param2": "{B}"
+    },
+    {
+      "type": "set_var",
+      "param1": "B",
+      "param2": "{r}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "A"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat_until",
+      "operator_mod"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：輾轉相除結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：gcd(48, 18) = 6",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "48",
+          "18"
+        ],
+        "expectedOutputs": [
+          "6"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：gcd(100, 25) = 25",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "100",
+          "25"
+        ],
+        "expectedOutputs": [
+          "25"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：互質 gcd(17, 13) = 1",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "17",
+          "13"
+        ],
+        "expectedOutputs": [
+          "1"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

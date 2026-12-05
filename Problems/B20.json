@@ -1,0 +1,94 @@
+{
+  "code": "B20",
+  "title": "【新手村】新手村畢業巡禮",
+  "difficulty": "Beginner",
+  "category": "左轉正十邊形",
+  "xpReward": 95,
+  "orderIndex": 20,
+  "isActive": true,
+  "story": "恭喜來到新手村最後一關！這次試著用「左轉 36 度」走一個正十邊形（360 ÷ 10 = 36），向大家宣布畢業吧！",
+  "description": "從 (0, 0) 出發，使用「重複 10 次」包住「移動 30 點」與「左轉 36 度」，最後說出「新手村畢業！」。",
+  "inputSpec": "無輸入",
+  "outputSpec": "使用左轉積木與重複迴圈回到 (0, 0)，並說出「新手村畢業！」。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (10) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "motion",
+      "label": "左轉 (36) 度",
+      "opcode": "motion_turnleft"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "goto",
+      "param1": "0",
+      "param2": "0"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "10"
+    },
+    {
+      "type": "move",
+      "param1": "30"
+    },
+    {
+      "type": "turn_left",
+      "param1": "36"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say",
+      "param1": "新手村畢業！"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "control_repeat",
+      "motion_movesteps",
+      "motion_turnleft"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [
+      {
+        "parentOpcode": "control_repeat",
+        "childOpcode": "motion_turnleft",
+        "description": "左轉積木必須放在重複迴圈內"
+      }
+    ],
+    "minBlocks": 5,
+    "testCases": [
+      {
+        "name": "測資 #1：左轉迴圈檢查",
+        "weight": 40,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：回到原點 (0, 0)",
+        "weight": 60,
+        "checkType": "ExecutionPosition",
+        "inputs": [],
+        "expectedOutputs": [
+          "新手村畢業！"
+        ],
+        "expectedX": 0,
+        "expectedY": 0,
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

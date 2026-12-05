@@ -1,0 +1,118 @@
+{
+  "code": "A15",
+  "title": "【大師殿堂】雞兔同籠古算題",
+  "difficulty": "Advanced",
+  "category": "聯立方程式解題",
+  "xpReward": 290,
+  "orderIndex": 75,
+  "isActive": true,
+  "story": "《孫子算經》名題「雞兔同籠」：已知籠中共有 H 個頭、F 隻腳（保證有整數解）。請依序算出有幾隻雞、幾隻兔！",
+  "description": "依序詢問頭數 H 與腳數 F，利用公式：兔子 = (F - 2×H) ÷ 2、雞 = H - 兔子，依序說出「雞的數量」與「兔的數量」。",
+  "inputSpec": "依序輸入 2 個整數 H、F。",
+  "outputSpec": "依序說出雞隻數、兔隻數。",
+  "hints": [
+    {
+      "category": "operators",
+      "label": "(F - 2 * H) / 2",
+      "opcode": "operator_divide"
+    },
+    {
+      "category": "looks",
+      "label": "依序說出雞與兔",
+      "opcode": "looks_say"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "頭數 H"
+    },
+    {
+      "type": "set_var",
+      "param1": "H",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "腳數 F"
+    },
+    {
+      "type": "set_var",
+      "param1": "F",
+      "param2": "{answer}"
+    },
+    {
+      "type": "set_var",
+      "param1": "兔",
+      "param2": "({F} - 2 * {H}) / 2"
+    },
+    {
+      "type": "set_var",
+      "param1": "雞",
+      "param2": "{H} - {兔}"
+    },
+    {
+      "type": "say_var",
+      "param1": "雞"
+    },
+    {
+      "type": "say_var",
+      "param1": "兔"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "operator_subtract",
+      "operator_multiply",
+      "operator_divide"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：公式積木檢查",
+        "weight": 20,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：10 頭 26 腳 -> 7雞 3兔",
+        "weight": 40,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10",
+          "26"
+        ],
+        "expectedOutputs": [
+          "7",
+          "3"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：35 頭 94 腳 -> 23雞 12兔",
+        "weight": 40,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "35",
+          "94"
+        ],
+        "expectedOutputs": [
+          "23",
+          "12"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

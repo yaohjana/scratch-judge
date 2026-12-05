@@ -1,0 +1,139 @@
+{
+  "code": "I19",
+  "title": "【勇者試煉】等差數列第 N 項",
+  "difficulty": "Intermediate",
+  "category": "數學數列迴圈",
+  "xpReward": 195,
+  "orderIndex": 59,
+  "isActive": true,
+  "story": "國二數學的等差數列：給定首項 $A_1$、公差 D、以及項數 N（N ≥ 1），從首項出發加上 D 重複 N-1 次就能抵達第 N 項！",
+  "description": "依序詢問首項 A1、公差 D、項數 N，使用迴圈重複 (N - 1) 次每次增加 D，最後說出第 N 項的值。",
+  "inputSpec": "依序輸入 3 個整數 A1、D、N。",
+  "outputSpec": "說出等差數列第 N 項的值。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "重複 (N - 1) 次",
+      "opcode": "control_repeat"
+    },
+    {
+      "category": "variables",
+      "label": "變數 [數值] 改變 (D)",
+      "opcode": "data_changevariableby"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "首項 A1"
+    },
+    {
+      "type": "set_var",
+      "param1": "數值",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "公差 D"
+    },
+    {
+      "type": "set_var",
+      "param1": "D",
+      "param2": "{answer}"
+    },
+    {
+      "type": "ask",
+      "param1": "項數 N"
+    },
+    {
+      "type": "set_var",
+      "param1": "次數",
+      "param2": "{answer} - 1"
+    },
+    {
+      "type": "repeat_start",
+      "param1": "{次數}"
+    },
+    {
+      "type": "change_var",
+      "param1": "數值",
+      "param2": "{D}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "數值"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_repeat",
+      "data_changevariableby"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 8,
+    "testCases": [
+      {
+        "name": "測資 #1：結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：[2, 3, 5] -> 14",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "2",
+          "3",
+          "5"
+        ],
+        "expectedOutputs": [
+          "14"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：負公差 [10, -2, 4] -> 4",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "10",
+          "-2",
+          "4"
+        ],
+        "expectedOutputs": [
+          "4"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：第1項 [7, 5, 1] -> 7",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "7",
+          "5",
+          "1"
+        ],
+        "expectedOutputs": [
+          "7"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}

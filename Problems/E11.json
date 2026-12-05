@@ -1,0 +1,118 @@
+{
+  "code": "E11",
+  "title": "【冒險者】打折收銀機",
+  "difficulty": "Basic",
+  "category": "條件式結合數值計算",
+  "xpReward": 120,
+  "orderIndex": 31,
+  "isActive": true,
+  "story": "書店周年慶！只要消費滿 1000 元（含 1000 元）就打八折（乘以 0.8），未滿 1000 元則維持原價。",
+  "description": "詢問消費總金額。若金額 ≥ 1000，說出「金額 × 0.8」；否則說出原價金額。",
+  "inputSpec": "輸入 1 個正整數金額。",
+  "outputSpec": "說出應付金額。",
+  "hints": [
+    {
+      "category": "control",
+      "label": "如果...那麼...否則",
+      "opcode": "control_if_else"
+    },
+    {
+      "category": "operators",
+      "label": "(金額) * (0.8)",
+      "opcode": "operator_multiply"
+    }
+  ],
+  "recommendedSteps": [
+    {
+      "type": "ask",
+      "param1": "消費金額："
+    },
+    {
+      "type": "if_else_start",
+      "param1": "{answer} >= 1000"
+    },
+    {
+      "type": "set_var",
+      "param1": "實付",
+      "param2": "{answer} * 0.8"
+    },
+    {
+      "type": "else"
+    },
+    {
+      "type": "set_var",
+      "param1": "實付",
+      "param2": "{answer}"
+    },
+    {
+      "type": "end_block"
+    },
+    {
+      "type": "say_var",
+      "param1": "實付"
+    }
+  ],
+  "judge": {
+    "requiredHatOpcodes": [
+      "event_whenflagclicked"
+    ],
+    "requiredOpcodes": [
+      "sensing_askandwait",
+      "control_if_else",
+      "operator_multiply"
+    ],
+    "forbiddenOpcodes": [],
+    "requiredNesting": [],
+    "minBlocks": 6,
+    "testCases": [
+      {
+        "name": "測資 #1：條件折扣結構檢查",
+        "weight": 25,
+        "checkType": "StaticAST",
+        "inputs": [],
+        "expectedOutputs": [],
+        "tolerance": 2,
+        "failureHint": "請確認已連接綠旗起手積木與題目指定的關鍵積木。"
+      },
+      {
+        "name": "測資 #2：滿千臨界值 1000 -> 800",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "1000"
+        ],
+        "expectedOutputs": [
+          "800"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #3：2500 -> 2000",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "2500"
+        ],
+        "expectedOutputs": [
+          "2000"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      },
+      {
+        "name": "測資 #4：800 -> 800",
+        "weight": 25,
+        "checkType": "ExecutionSayExact",
+        "inputs": [
+          "800"
+        ],
+        "expectedOutputs": [
+          "800"
+        ],
+        "tolerance": 2,
+        "failureHint": ""
+      }
+    ]
+  }
+}
